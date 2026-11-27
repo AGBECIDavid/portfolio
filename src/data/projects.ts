@@ -7,6 +7,8 @@ export type Category = "personnel" | "groupe" | "hackathon" | "ecole";
 export type Project = {
   slug: string;
   title: string;
+  /** Captures dans /public/images/projects. La première sert de couverture. */
+  images: string[];
   /** Une phrase, affichée sur la carte. */
   tagline: string;
   /** Paragraphes de la page détail. */
@@ -36,6 +38,7 @@ export const categoryLabels: Record<Category, string> = {
 export const projects: Project[] = [
   {
     slug: "paraphe",
+    images: ["/images/projects/paraphe-1.webp", "/images/projects/paraphe-2.webp"],
     title: "Paraphe",
     tagline:
       "Signature de documents à distance à deux, avec verrou définitif et PDF scellé vérifiable.",
@@ -70,13 +73,13 @@ export const projects: Project[] = [
   },
   {
     slug: "forex-masterclass",
+    images: ["/images/projects/forex-masterclass-1.webp"],
     title: "Forex Masterclass Platform",
     tagline:
       "Plateforme de trading à agents autonomes sur MetaTrader 5, avec limites de risque codées en dur.",
     description: [
       "Une plateforme où chaque agent autonome applique une stratégie testée sur un compte MetaTrader 5 (Forex et or), sous des limites de risque inscrites dans le code, avec un journal automatique et un challenge de capital à suivre.",
       "Le principe est « démo d'abord » : le passage en réel reste bloqué tant que la stratégie n'est pas qualifiée par le code. Toutes les minutes, un workflow Temporal lit le marché, décide avec exactement le même code que le backtest, et passe les ordres avec un stop obligatoire.",
-      "Le projet est un monorepo TypeScript / Python avec des schémas partagés entre les deux langages, une CI GitHub Actions et des décisions d'architecture documentées (ADR).",
     ],
     features: [
       "Un agent par compte MT5 et par symbole (XAU/USD, EUR/USD, GBP/USD)",
@@ -105,6 +108,7 @@ export const projects: Project[] = [
   },
   {
     slug: "mecatrack",
+    images: ["/images/projects/mecatrack-1.webp"],
     title: "MecaTrack",
     tagline:
       "Gestion des actifs industriels : pannes documentées par photo, diagnostic IA et suivi des pièces.",
@@ -141,6 +145,7 @@ export const projects: Project[] = [
   },
   {
     slug: "besh-platform",
+    images: ["/images/projects/besh-platform-1.webp"],
     title: "BESH Platform",
     tagline:
       "Plateforme logicielle unifiée pour l'exploitation de navettes et bus électriques au Bénin.",
@@ -173,6 +178,7 @@ export const projects: Project[] = [
   },
   {
     slug: "foodguessr",
+    images: ["/images/projects/foodguessr-1.webp"],
     title: "FoodGuessr",
     tagline:
       "Jeu web : devine le pays d'origine d'un plat et place ton marqueur sur un globe 3D.",
@@ -208,6 +214,7 @@ export const projects: Project[] = [
   },
   {
     slug: "immofamille",
+    images: ["/images/projects/immofamille-1.webp"],
     title: "ImmoFamille",
     tagline:
       "Gérer les biens immobiliers d'une famille : carte, photos, documents légaux et export PDF.",
@@ -242,6 +249,7 @@ export const projects: Project[] = [
   },
   {
     slug: "agent-trading-v2",
+    images: ["/images/projects/agent-trading-v2-1.webp"],
     title: "Agent Trading v2",
     tagline:
       "Plateforme de trading algorithmique multi-agents, exécution via un bridge MetaTrader 5.",
@@ -272,6 +280,7 @@ export const projects: Project[] = [
   },
   {
     slug: "epitech-tracker",
+    images: ["/images/projects/epitech-tracker-1.webp"],
     title: "Epitech Academic Tracker",
     tagline:
       "Suivi personnel du cursus Epitech : roadblocks, modules, projets, crédits et progression.",
@@ -302,6 +311,7 @@ export const projects: Project[] = [
   },
   {
     slug: "agoojiye-hmi",
+    images: ["/images/projects/agoojiye-hmi-1.webp", "/images/projects/agoojiye-hmi-2.webp"],
     title: "AGOOJIYE HMI",
     tagline:
       "Interface embarquée de la navette électrique AGOOJIYE, en Qt 6 / QML, sans GPU.",
@@ -322,6 +332,7 @@ export const projects: Project[] = [
   },
   {
     slug: "navette-dashboard",
+    images: ["/images/projects/navette-dashboard-1.webp"],
     title: "Navette Dashboard",
     tagline:
       "Tableau de bord de conduite pour une navette électrique 8 places, sur Raspberry Pi 4.",
@@ -343,6 +354,7 @@ export const projects: Project[] = [
   },
   {
     slug: "darkroom",
+    images: ["/images/projects/darkroom-1.webp"],
     title: "DarkRoom",
     tagline:
       "Conversation vocale en temps réel avec un assistant IA, via WebRTC et OpenAI Realtime.",
@@ -378,6 +390,7 @@ export const projects: Project[] = [
   },
   {
     slug: "demonhunter",
+    images: ["/images/projects/demonhunter-1.webp"],
     title: "DemonHunter",
     tagline:
       "Outil de cybersécurité qui traque processus malveillants, connexions suspectes et fichiers douteux.",
@@ -400,11 +413,13 @@ export const projects: Project[] = [
   },
   {
     slug: "freecine",
+    images: ["/images/projects/freecine-1.webp"],
     title: "FreeCine",
     tagline:
-      "Landing page de lancement pour une application de streaming, en Next.js et shadcn/ui.",
+      "Page de vente d'un abonnement qui regroupe plusieurs plateformes de streaming.",
     description: [
-      "Nouvelle version de la page de présentation de FreeCine : hero, fonctionnalités, plateformes supportées, présentation de l'application, tarifs, compte à rebours, FAQ et appel à l'action flottant.",
+      "Nouvelle version de la page de vente de FreeCine, une offre qui donne accès à plusieurs plateformes de streaming (Netflix, Prime Video, Disney+, Canal+…) dans une seule application.",
+      "La page enchaîne présentation de l'offre, plateformes incluses, aperçu de l'application, tarifs, compte à rebours, FAQ et bouton d'achat flottant.",
     ],
     features: [
       "Sections hero, fonctionnalités, tarifs, FAQ",
@@ -421,6 +436,7 @@ export const projects: Project[] = [
   },
   {
     slug: "biolab-arcade",
+    images: ["/images/projects/biolab-arcade-1.webp", "/images/projects/biolab-arcade-2.webp"],
     title: "BioLab Arcade",
     tagline:
       "Deux jeux éducatifs de biologie : un tower defense immunitaire et un quiz SVT Terminale D.",
@@ -442,6 +458,7 @@ export const projects: Project[] = [
   },
   {
     slug: "cashflow",
+    images: ["/images/projects/cashflow-1.webp"],
     title: "Cashflow",
     tagline:
       "Application de gestion de finances personnelles : revenus, dépenses et graphiques.",
@@ -473,6 +490,7 @@ export const projects: Project[] = [
   },
   {
     slug: "carnet-trading",
+    images: ["/images/projects/carnet-trading-1.webp"],
     title: "Carnet de trading",
     tagline:
       "Journal de trading multi-utilisateurs avec niveaux de discipline, pas de gains.",
@@ -493,6 +511,7 @@ export const projects: Project[] = [
   },
   {
     slug: "smc-strategy",
+    images: ["/images/projects/smc-strategy-1.webp"],
     title: "SMC Strategy — Manuel",
     tagline:
       "Manuel web de la stratégie Smart Money Concepts : structure, order blocks, liquidité et risque.",
@@ -513,6 +532,7 @@ export const projects: Project[] = [
   },
   {
     slug: "el-fuego",
+    images: ["/images/projects/el-fuego-1.webp"],
     title: "El Fuego & Exoti'k",
     tagline: "Site vitrine d'un restaurant-bar à cocktails à Cotonou.",
     description: [
@@ -526,6 +546,7 @@ export const projects: Project[] = [
   },
   {
     slug: "times-restaurant",
+    images: ["/images/projects/times-restaurant-1.webp"],
     title: "TIMES — Cafe Bar & Grill",
     tagline: "Site vitrine d'un café-bar-grill à Cotonou.",
     description: [
@@ -539,6 +560,7 @@ export const projects: Project[] = [
   },
   {
     slug: "wall-africa",
+    images: ["/images/projects/wall-africa-1.webp"],
     title: "Wall Africa",
     tagline: "Site web d'une agence digitale : landing page, galerie et page « À propos ».",
     description: [
@@ -552,6 +574,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ea-scalping-swing",
+    images: ["/images/projects/ea-scalping-swing-1.webp"],
     title: "Expert Advisor Scalping & Swing",
     tagline: "Robot de trading MQL5 combinant scalping et swing, avec gestion du risque.",
     description: [

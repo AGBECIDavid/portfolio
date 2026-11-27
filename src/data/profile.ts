@@ -1,13 +1,22 @@
 // Informations personnelles affichées sur le portfolio.
-// Remplis les champs vides (LinkedIn, e-mail…) : ils n'apparaissent que s'ils sont renseignés.
+// Les champs vides (LinkedIn, e-mail, téléphone) n'apparaissent pas sur le site.
 
 export const profile = {
   name: "David AGBECI",
-  role: "Étudiant développeur — Epitech Bénin",
-  location: "Cotonou, Bénin",
+  initials: "DA",
+  photo: "/images/david.webp",
+  eyebrow: "Applications web · IA · Trading · Embarqué",
+  headline: ["Développeur", "Full-Stack"],
+  role: "Étudiant développeur à Epitech Bénin",
   intro:
-    "Je construis des applications web, des outils d'IA, des plateformes de trading algorithmique et des interfaces embarquées. Ici, tous mes projets : personnels, en équipe et en hackathon.",
+    "Je conçois et développe des applications web, des outils d'IA, des plateformes de trading algorithmique et des interfaces embarquées, de l'idée jusqu'à la mise en ligne.",
+  availability: { label: "Ouvert aux", value: "Opportunités" },
+  location: "Cotonou, Bénin",
   github: "https://github.com/AGBECIDavid",
   linkedin: "",
   email: "",
+  phone: "",
+  education: [
+    { title: "Programme Grande École (PGE)", school: "Epitech Bénin", period: "En cours" },
+  ],
 };

@@ -1,43 +1,83 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #fafafa;
-  --fg: #111113;
-  --muted: #5b5b66;
-  --card: #ffffff;
-  --border: #e4e4e9;
-  --accent: #2f5bea;
-  --accent-soft: #e8eefd;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0c0c0f;
-    --fg: #ececf1;
-    --muted: #9b9ba8;
-    --card: #15151a;
-    --border: #26262e;
-    --accent: #7c9cff;
-    --accent-soft: #1a2244;
-  }
+  --bg: #0d0e12;
+  --bg-2: #14161b;
+  --fg: #ecedf1;
+  --muted: #9a9ca8;
+  --dim: #6c6f7b;
+  --line: rgba(255, 255, 255, 0.09);
+  --panel: rgba(255, 255, 255, 0.035);
 }
 
 @theme inline {
   --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
-  --color-card: var(--card);
-  --color-border: var(--border);
-  --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
+  --color-dim: var(--dim);
+  --color-line: var(--line);
+  --color-panel: var(--panel);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-anton), Impact, "Arial Narrow", sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 body {
-  background: var(--bg);
+  background:
+    radial-gradient(1200px 700px at 75% -10%, rgba(120, 125, 140, 0.18), transparent 60%),
+    radial-gradient(900px 600px at -10% 40%, rgba(90, 95, 110, 0.1), transparent 60%),
+    var(--bg);
   color: var(--fg);
+}
+
+@layer components {
+/* Texte métallique (titres) */
+.metal {
+  background: linear-gradient(180deg, #ffffff 0%, #d9dbe1 38%, #8d909b 72%, #c8cad1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* évite que les accents des majuscules (É) soient rognés par le découpage du dégradé */
+  padding-top: 0.12em;
+}
+
+/* Bouton argenté */
+.btn-silver {
+  background: linear-gradient(135deg, #f4f5f7 0%, #c9cbd2 45%, #f1f2f4 60%, #a9acb5 100%);
+  color: #111216;
+}
+
+/* Panneau vitré */
+.glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+  border: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+}
+
+/* Bandeau d'appel à l'action avec reflet métallique */
+.sheen {
+  background:
+    linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.28) 45%, rgba(255, 255, 255, 0.06) 55%, transparent 70%),
+    linear-gradient(180deg, #2a2c33, #17181d);
+}
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Conteneur pleine largeur : la page occupe l'écran, avec des marges qui grandissent. */
+.wrap {
+  width: 100%;
+  max-width: 1760px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 4.5rem);
 }
