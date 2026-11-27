@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { profile } from "@/data/profile";
+import { profile, whatsappLink } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Icon, type IconName } from "@/components/Icon";
@@ -76,6 +76,14 @@ export default function Home() {
                 className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.16em] text-muted hover:text-fg"
               >
                 <Icon name="github" className="h-4 w-4" /> Mon GitHub
+              </a>
+              <a
+                href={whatsappLink}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.16em] text-muted hover:text-fg"
+              >
+                <Icon name="whatsapp" className="h-4 w-4" /> WhatsApp
               </a>
             </div>
             <p className="mt-8 flex flex-wrap items-center gap-2 text-sm text-dim lg:hidden">
@@ -226,7 +234,7 @@ export default function Home() {
       <section id="contact" className="wrap scroll-mt-24 py-20 sm:py-28">
         <div className="sheen grid items-center gap-10 overflow-hidden rounded-2xl border border-line p-7 sm:p-10 lg:grid-cols-12 lg:p-14">
           <div className="relative lg:col-span-5">
-            <h2 className="metal font-display text-[min(12vw,4.8rem)] uppercase leading-[0.95]">
+            <h2 className="metal font-display text-[min(12vw,4.8rem)] uppercase leading-[0.95] lg:text-[min(4.1vw,4.8rem)]">
               Créons quelque chose d&apos;extraordinaire
             </h2>
             <Icon name="sparkle" className="absolute -right-2 top-0 hidden h-7 w-7 text-white/80 sm:block" strokeWidth={1.2} />
@@ -235,14 +243,24 @@ export default function Home() {
             <p className="max-w-sm text-muted">
               Un projet, un stage, une collaboration ? Je suis ouvert aux opportunités, n&apos;hésite pas à me contacter.
             </p>
-            <a
-              href={profile.email ? `mailto:${profile.email}` : profile.github}
-              target={profile.email ? undefined : "_blank"}
-              rel="noreferrer"
-              className="btn-silver mt-6 inline-flex items-center gap-2.5 rounded-md px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em]"
-            >
-              Travaillons ensemble <Icon name="arrow" className="h-4 w-4" strokeWidth={2} />
-            </a>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a
+                href={whatsappLink}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-silver inline-flex items-center gap-2.5 rounded-md px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em]"
+              >
+                <Icon name="whatsapp" className="h-4 w-4" strokeWidth={1.8} /> Écrire sur WhatsApp
+              </a>
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2.5 rounded-md border border-white/25 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-fg hover:border-white/50"
+              >
+                <Icon name="linkedin" className="h-4 w-4" /> LinkedIn
+              </a>
+            </div>
           </div>
           <ul className="space-y-4 text-sm text-muted lg:col-span-3 lg:border-l lg:border-line lg:pl-10">
             {profile.email && (
@@ -258,6 +276,12 @@ export default function Home() {
               </li>
             )}
             <li className="flex items-center gap-3">
+              <Icon name="whatsapp" className="h-4 w-4 shrink-0" />
+              <a href={whatsappLink} target="_blank" rel="noreferrer" className="hover:text-fg">
+                {profile.whatsapp.display}
+              </a>
+            </li>
+            <li className="flex items-center gap-3">
               <Icon name="pin" className="h-4 w-4 shrink-0" /> {profile.location}
             </li>
             <li className="flex items-center gap-3">
@@ -269,7 +293,9 @@ export default function Home() {
             {profile.linkedin && (
               <li className="flex items-center gap-3">
                 <Icon name="linkedin" className="h-4 w-4 shrink-0" />
-                <a href={profile.linkedin} target="_blank" rel="noreferrer" className="hover:text-fg">LinkedIn</a>
+                <a href={profile.linkedin} target="_blank" rel="noreferrer" className="hover:text-fg">
+                  in/agbeci-david
+                </a>
               </li>
             )}
           </ul>
