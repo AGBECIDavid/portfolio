@@ -5,11 +5,11 @@ export const profile = {
   name: "David AGBECI",
   initials: "DA",
   photo: "/images/david.webp",
-  eyebrow: "Applications web · IA · Trading · Embarqué",
+  eyebrow: "Web · IA · Cybersécurité · Trading · Embarqué",
   headline: ["Développeur", "Full-Stack"],
   role: "Étudiant développeur à Epitech Bénin",
   intro:
-    "Je conçois et développe des applications web, des outils d'IA, des plateformes de trading algorithmique et des interfaces embarquées, de l'idée jusqu'à la mise en ligne.",
+    "Je conçois et développe des applications web, des outils d'IA, des plateformes de trading algorithmique et des interfaces embarquées, avec un vrai goût pour la sécurité, de l'idée jusqu'à la mise en ligne.",
   availability: { label: "Ouvert aux", value: "Opportunités" },
   location: "Cotonou, Bénin",
   github: "https://github.com/AGBECIDavid",

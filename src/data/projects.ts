@@ -247,8 +247,7 @@ export const projects: Project[] = [
     year: 2026,
     repo: "https://github.com/AGBECIDavid/immo-app-famille",
     demo: "https://agbecidavid.github.io/immo-app-famille/",
-    featured: true,
-  },
+      },
   {
     slug: "agent-trading-v2",
     images: ["/images/projects/agent-trading-v2-1.webp"],
@@ -619,6 +618,7 @@ export const projects: Project[] = [
     year: 2026,
     context: "Epitech · projet de groupe",
     team: true,
+    featured: true,
   },
   {
     slug: "dashboard-widgets",
