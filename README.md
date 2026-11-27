@@ -14,11 +14,13 @@ npm run build   # build de production
 
 | Quoi | Où |
 |---|---|
-| Nom, rôle, intro, liens (GitHub, LinkedIn, e-mail) | `src/data/profile.ts` |
-| Projets (description, fonctionnalités, technologies, liens) | `src/data/projects.ts` |
-| Couleurs | variables CSS dans `src/app/globals.css` |
+| Nom, titre du hero, intro, disponibilité, formation, liens (GitHub, LinkedIn, e-mail, téléphone) | `src/data/profile.ts` |
+| Photo | `public/images/david.webp` (fond détouré) |
+| Projets (description, fonctionnalités, technologies, liens, images) | `src/data/projects.ts` |
+| Captures des projets | `public/images/projects/<slug>-1.webp`, `-2.webp` |
+| Couleurs, effet métallique | `src/app/globals.css` |
 
-Ajouter un projet = ajouter un objet dans le tableau `projects`. Sa page `/projets/<slug>` est générée automatiquement, et la section « Compétences » se recalcule à partir des technologies.
+Ajouter un projet = ajouter un objet dans le tableau `projects` et sa capture dans `public/images/projects/`. Sa page `/projets/<slug>` est générée automatiquement, et la section « Compétences » se recalcule à partir des technologies.
 
 Un projet sans `repo` affiche « Code source privé » : c'est le cas des dépôts privés.
 
