@@ -23,7 +23,8 @@ export const profile = {
   email: "",
   phone: "",
   education: [
-    { title: "Programme Grande École (PGE)", school: "Epitech Bénin", period: "En cours" },
+    { title: "Programme Grande École (PGE)", school: "Epitech Bénin", period: "En cours", icon: "school" },
+    { title: "Stage développeur web", school: "Wall Africa · refonte du site web", period: "2025", icon: "code" },
   ],
 };
 

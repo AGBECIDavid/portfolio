@@ -44,6 +44,7 @@ body {
   color: transparent;
   /* évite que les accents des majuscules (É) soient rognés par le découpage du dégradé */
   padding-top: 0.12em;
+  padding-bottom: 0.1em;
 }
 
 /* Bouton argenté */

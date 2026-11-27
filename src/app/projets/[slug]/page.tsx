@@ -37,7 +37,13 @@ export default async function ProjectPage({ params }: Props) {
       <header className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-8">
           <p className="eyebrow">{meta.join(" · ")}</p>
-          <h1 className="metal mt-3 font-display text-[min(13vw,7.5rem)] uppercase leading-[0.92]">{project.title}</h1>
+          <h1
+            className={`metal mt-3 font-display text-[min(13vw,7.5rem)] uppercase ${
+              project.title.includes("_") ? "leading-[1.2]" : "leading-[0.92]"
+            }`}
+          >
+            {project.title}
+          </h1>
           <p className="mt-5 max-w-2xl text-lg text-muted">{project.tagline}</p>
         </div>
         <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
@@ -130,7 +136,7 @@ export default async function ProjectPage({ params }: Props) {
       >
         <div>
           <p className="eyebrow">Projet suivant</p>
-          <p className="metal mt-2 font-display text-[min(10vw,3.5rem)] uppercase leading-none">{next.title}</p>
+          <p className="metal mt-2 font-display text-[min(10vw,3.5rem)] uppercase leading-[1.2]">{next.title}</p>
         </div>
         <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full border border-white/30 transition group-hover:bg-white group-hover:text-black">
           <Icon name="arrow" className="h-5 w-5" strokeWidth={2} />

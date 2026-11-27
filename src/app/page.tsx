@@ -11,7 +11,9 @@ const capabilities: { icon: IconName; title: string; text: string }[] = [
   { icon: "brain", title: "IA & agents", text: "Agents LLM, diagnostic par vision, assistant vocal en temps réel." },
   { icon: "chart", title: "Trading algorithmique", text: "Stratégies backtestées sur MetaTrader 5, limites de risque inscrites dans le code." },
   { icon: "chip", title: "Embarqué & IHM", text: "Interfaces Qt / QML pour navettes électriques, Raspberry Pi et ESP32." },
-  { icon: "cube", title: "Jeux & 3D", text: "Jeux web éducatifs et globe 3D interactif avec Three.js." },
+  { icon: "shield", title: "Cybersécurité", text: "Cryptographie recodée à la main, audit Red Team Active Directory, correction de failles en C." },
+  { icon: "terminal", title: "Systèmes & C / C++", text: "Shell UNIX, assembleur, moniteur système, plateforme de jeux à bibliothèques dynamiques." },
+  { icon: "cube", title: "Jeux & 3D", text: "Jeux web éducatifs, globe 3D avec Three.js, éditeur de terrain isométrique." },
 ];
 
 const process: { icon: IconName; title: string; text: string }[] = [
@@ -28,6 +30,13 @@ function techCounts() {
   return [...counts.entries()].sort((a, b) => b[1] - a[1]);
 }
 
+// Outils trop génériques pour être mis en avant dans la grille.
+const minorTools = new Set(["Make", "Bash", "Shell", "YAML", "Markdown", "HTML", "CSS"]);
+
+function topTools(limit: number) {
+  return techCounts().filter(([name]) => !minorTools.has(name)).slice(0, limit);
+}
+
 function monogram(name: string) {
   const clean = name.replace(/[^A-Za-z0-9 ]/g, "");
   const words = clean.split(" ").filter(Boolean);
@@ -38,7 +47,7 @@ export default function Home() {
   const techs = techCounts();
   const featured = projects.filter((p) => p.featured);
   const domains = new Set(projects.flatMap((p) => p.domains));
-  const teamProjects = projects.filter((p) => p.category !== "personnel").length;
+  const teamProjects = projects.filter((p) => p.category === "groupe" || p.category === "hackathon" || p.team).length;
 
   const stats: { icon: IconName; value: number; label: string }[] = [
     { icon: "folder", value: projects.length, label: "Projets réalisés" },
@@ -172,7 +181,7 @@ export default function Home() {
           <div className="lg:pl-12 xl:pl-16">
             <h2 className="eyebrow mb-8 text-fg">Outils & technologies</h2>
             <div className="glass grid grid-cols-2 gap-3 rounded-2xl p-4 sm:grid-cols-3 sm:p-5 2xl:grid-cols-4">
-              {techs.slice(0, 12).map(([name, n]) => (
+              {topTools(12).map(([name, n]) => (
                 <div key={name} className="flex items-center gap-3 rounded-lg p-1.5">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md border border-line bg-white/5 text-sm font-semibold text-fg">
                     {monogram(name)}
@@ -188,11 +197,11 @@ export default function Home() {
             </div>
 
             <div id="parcours" className="glass mt-6 scroll-mt-24 rounded-2xl">
-              <h3 className="eyebrow border-b border-line px-5 py-4 text-fg">Formation</h3>
+              <h3 className="eyebrow border-b border-line px-5 py-4 text-fg">Formation & expérience</h3>
               {profile.education.map((e) => (
-                <div key={e.title} className="flex items-center gap-4 px-5 py-4">
+                <div key={e.title} className="flex items-center gap-4 border-t border-line px-5 py-4 first-of-type:border-t-0">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md border border-line bg-white/5">
-                    <Icon name="school" className="h-5 w-5 text-fg" />
+                    <Icon name={e.icon} className="h-5 w-5 text-fg" />
                   </span>
                   <div>
                     <p className="text-sm text-fg">{e.title}</p>
