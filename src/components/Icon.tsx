@@ -100,6 +100,12 @@ const paths: Record<string, React.ReactNode> = {
       <path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7" />
     </>
   ),
+  whatsapp: (
+    <>
+      <path d="M3.5 20.5 4.8 16A8.5 8.5 0 1 1 8 19.3l-4.5 1.2Z" />
+      <path d="M9 8.3c-.4 2.9 3.8 7.1 6.7 6.7l.9-1.4-2-1.1-1 .7a4.6 4.6 0 0 1-2.8-2.8l.7-1-1.1-2L9 8.3Z" />
+    </>
+  ),
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
   close: <path d="M6 6l12 12M18 6 6 18" />,
 };
