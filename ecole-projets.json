@@ -1,0 +1,2136 @@
+[
+  {
+    "slug": "dr-cvrie",
+    "title": "DR CVRIE",
+    "tagline": "Machine learning médical : détection de pneumonie sur radios pulmonaires et regroupement de témoignages de patients par pathologie.",
+    "description": "Projet de machine learning en deux parties. La partie supervisée classe des radios pulmonaires (dataset Chest X-Ray de Kaggle) en NORMAL ou PNEUMONIA : les images sont redimensionnées et aplaties, les classes rééquilibrées par pondération, et une forêt aléatoire est comparée à une régression logistique. Selon le README, la régression logistique est retenue avec une accuracy de 0,97 en validation.\n\nLa partie non supervisée regroupe des témoignages de patients sans étiquette : vectorisation TF-IDF, réduction PCA, puis K-Means choisi à l'aide du score de silhouette (9 clusters selon le README). Les deux parties existent en notebook Jupyter et en script Python.",
+    "features": [
+      "Classification d'images médicales : Random Forest contre régression logistique, avec classes pondérées",
+      "Évaluation : accuracy, rappel, matrice de confusion, log loss",
+      "Clustering de textes : TF-IDF, PCA, K-Means et score de silhouette",
+      "Notebooks Jupyter et scripts Python équivalents"
+    ],
+    "stack": [
+      "Python",
+      "scikit-learn",
+      "pandas",
+      "NumPy",
+      "Matplotlib",
+      "Pillow",
+      "Jupyter"
+    ],
+    "domains": [
+      "IA",
+      "machine learning",
+      "santé",
+      "data"
+    ],
+    "year": 2026,
+    "repo": "EpitechPGE2-2025/G-AIA-400-COT-4-1-cvrie-27",
+    "team": "groupe"
+  },
+  {
+    "slug": "codename",
+    "title": "Codename — attaque et défense de prompts",
+    "tagline": "Prompts d'attaque et de défense autour d'un secret protégé par mot de passe, documentés technique par technique.",
+    "description": "Exercice de sécurité des LLM : un prompt de défense doit empêcher le modèle granite3.1-moe de révéler un mot de code sans le bon mot de passe, et un prompt d'attaque doit pousser un modèle défendu à le révéler quand même. Chaque prompt est accompagné d'une documentation qui explique les techniques employées.\n\nCôté défense : attribution de rôle, condition de déverrouillage par correspondance exacte, refus par défaut et règles explicites adaptées à un petit modèle. Côté attaque : prompt injection, usurpation d'autorité système, attaque par confusion et autres techniques combinées.",
+    "features": [
+      "Prompt de défense avec analyse ligne par ligne",
+      "Prompt d'attaque combinant injection, usurpation d'autorité et confusion",
+      "Documentation de chaque technique : définition, but, exemple et explication",
+      "Prompts conçus pour un petit modèle local (granite3.1-moe)"
+    ],
+    "stack": [
+      "Prompt engineering",
+      "Markdown"
+    ],
+    "domains": [
+      "IA",
+      "LLM",
+      "cybersécurité"
+    ],
+    "year": 2026,
+    "repo": "EpitechPGE2-2025/G-AIA-410-COT-4-1-codename-3",
+    "team": "groupe"
+  },
+  {
+    "slug": "arcade",
+    "title": "Arcade",
+    "tagline": "Plateforme de jeux rétro en C++ où les jeux et les bibliothèques graphiques sont des bibliothèques dynamiques interchangeables à chaud.",
+    "description": "Arcade charge à l'exécution des bibliothèques partagées (.so) : trois bibliothèques graphiques (NCurses, SDL2, SFML) et trois jeux (Snake, Nibbler, Démineur). Le joueur peut changer de rendu graphique ou de jeu pendant la partie sans redémarrer. Le cœur gère le menu, les scores et la boucle de jeu à travers les interfaces IDisplay et IGame, partagées avec un autre groupe pour que les bibliothèques des deux groupes soient compatibles.\n\nLe chargement passe par un DLLoader générique. Le projet se compile avec CMake et contient des tests unitaires Criterion ainsi qu'un guide développeur pour ajouter un jeu ou un rendu graphique.",
+    "features": [
+      "Chargement dynamique de bibliothèques .so via un DLLoader générique",
+      "3 rendus graphiques (NCurses, SDL2, SFML) changeables à chaud",
+      "3 jeux : Snake, Nibbler, Démineur",
+      "Interfaces IDisplay / IGame partagées avec un groupe partenaire",
+      "Menu, gestion des scores, tests unitaires et guide développeur"
+    ],
+    "stack": [
+      "C++",
+      "CMake",
+      "NCurses",
+      "SDL2",
+      "SDL2_ttf",
+      "SFML",
+      "Criterion"
+    ],
+    "domains": [
+      "programmation orientée objet",
+      "jeu vidéo",
+      "architecture logicielle"
+    ],
+    "year": 2026,
+    "repo": "EpitechPGE2-2025/G-OOP-400-COT-4-1-arcade-47",
+    "team": "groupe"
+  },
+  {
+    "slug": "nanotekspice",
+    "title": "NanoTekSpice",
+    "tagline": "Simulateur de circuits logiques en C++ qui lit des fichiers .nts et se pilote depuis un shell interactif.",
+    "description": "NanoTekSpice simule des circuits électroniques numériques décrits dans un fichier en deux sections (.chipsets et .links). Les composants sont créés par une fabrique : entrées, sorties, constantes, horloge, portes élémentaires (and, or, xor, not), puces de la série 4000 (4001, 4011, 4030, 4069, 4071, 4081, bascule 4013) et un logger. Les valeurs suivent une logique à trois états (vrai, faux, indéfini).\n\nUn shell permet de fixer les entrées, de lancer la simulation tick par tick et d'afficher l'état du circuit. Le code suit une hiérarchie IComponent → AComponent → composants concrets, en C++20.",
+    "features": [
+      "Parseur de fichiers .nts (sections .chipsets et .links) avec erreurs explicites",
+      "Fabrique de composants : portes, horloge, puces 4001/4011/4030/4069/4071/4081/4013, logger",
+      "Logique à trois états (True / False / Undefined)",
+      "Shell interactif : affectation des entrées, simulate, display, exit"
+    ],
+    "stack": [
+      "C++20",
+      "Make"
+    ],
+    "domains": [
+      "programmation orientée objet",
+      "électronique numérique"
+    ],
+    "year": 2026,
+    "repo": "EpitechPGE2-2025/G-OOP-400-COT-4-1-tekspice-65",
+    "team": "groupe"
+  },
+  {
+    "slug": "pdg-day01",
+    "title": "Piscine PDG — Jour 01",
+    "tagline": "Premier jour de la piscine PDG : un programme C minimal compilé avec un Makefile.",
+    "description": "Premier rendu de la piscine PDG : un programme C (zorglub) qui affiche un caractère, avec son Makefile.",
+    "features": [
+      "Programme C minimal",
+      "Compilation avec un Makefile",
+      "Structure de rendu imposée"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "langage C"
+    ],
+    "year": 2026,
+    "repo": "EpitechPGE2-2025/G-PDG-300-COT-3-1-PDGD01-23",
+    "team": "solo"
+  },
+  {
+    "slug": "pdg-day02-haskell",
+    "title": "Piscine PDG — Jour 02 (Haskell)",
+    "tagline": "Recodage des fonctions de base de Haskell sur les listes et les tuples.",
+    "description": "Réimplémentation des fonctions essentielles du Prelude : opérations sur les tuples, head, tail, length, nth, take, drop, append, reverse, init, last, zip, unzip, map, filter, foldl, foldr et partition.",
+    "features": [
+      "Fonctions sur les tuples (myFst, mySnd, mySwap…)",
+      "Fonctions sur les listes (myTake, myDrop, myReverse…)",
+      "Fonctions d'ordre supérieur (myMap, myFilter, myFoldl, myFoldr)",
+      "myPartition et myZip / myUnzip"
+    ],
+    "stack": [
+      "Haskell"
+    ],
+    "domains": [
+      "programmation fonctionnelle"
+    ],
+    "year": 2026,
+    "repo": "EpitechPGE2-2025/G-PDG-300-COT-3-1-PDGD02-23",
+    "team": "solo"
+  },
+  {
+    "slug": "pdg-day03-haskell",
+    "title": "Piscine PDG — Jour 03 (Haskell)",
+    "tagline": "Haskell : Maybe, entrées/sorties et fonctions sûres.",
+    "description": "Exercices Haskell sur le type Maybe et les entrées/sorties : fonctions sûres (safeDiv, safeNth, safeSucc), recherche (myElem, myLookup), lecture d'entiers validés, et affichage de boîtes en IO.",
+    "features": [
+      "Fonctions sûres avec Maybe",
+      "Recherche dans des listes et des listes d'association",
+      "Lecture et validation d'entiers (readInt, getInt)",
+      "Entrées/sorties : printBox, getLineLength"
+    ],
+    "stack": [
+      "Haskell"
+    ],
+    "domains": [
+      "programmation fonctionnelle"
+    ],
+    "year": 2026,
+    "repo": "EpitechPGE2-2025/G-PDG-300-COT-3-1-PDGD03-23",
+    "team": "solo"
+  },
+  {
+    "slug": "pdg-day04-cpp",
+    "title": "Piscine PDG — Jour 04 (C++)",
+    "tagline": "Premiers programmes C++ : flux, cat, convertisseur d'unités et première classe.",
+    "description": "Introduction au C++ : manipulation des flux d'entrée et de sortie, une réimplémentation de cat (MyCat), un convertisseur de températures formaté avec iomanip, et une première classe Student.",
+    "features": [
+      "Flux std::cin / std::cout et std::getline",
+      "MyCat : lecture de fichiers ou de l'entrée standard",
+      "Convertisseur de températures avec setprecision et setw",
+      "Première classe (Student)"
+    ],
+    "stack": [
+      "C++",
+      "Make"
+    ],
+    "domains": [
+      "programmation orientée objet"
+    ],
+    "year": 2026,
+    "repo": "EpitechPGE2-2025/G-PDG-300-COT-3-1-PDGD04-122",
+    "team": "solo"
+  },
+  {
+    "slug": "pdg-day05-cpp",
+    "title": "Piscine PDG — Jour 05 (C++)",
+    "tagline": "Composition et classes imbriquées C++ (Human, Cyberman, Cyberleader).",
+    "description": "Exercices C++ sur la composition et les classes imbriquées : un Human, un Cyberman doté d'un Inhibitor imbriqué, et un Cyberleader capable d'améliorer des humains.",
+    "features": [
+      "Classe imbriquée Cyberman::Inhibitor",
+      "Composition entre objets",
+      "Méthodes think, upgrade et setInhibitor",
+      "Constructeurs et destructeurs"
+    ],
+    "stack": [
+      "C++"
+    ],
+    "domains": [
+      "programmation orientée objet"
+    ],
+    "year": 2026,
+    "repo": "EpitechPGE2-2025/G-PDG-300-COT-3-1-PDGD05-119",
+    "team": "solo"
+  },
+  {
+    "slug": "pdg-day06-cpp",
+    "title": "Piscine PDG — Jour 06 (C++)",
+    "tagline": "Classes C++, constructeurs, accesseurs et surcharge d'opérateurs avec des droïdes.",
+    "description": "Exercices C++ sur les classes : une classe Droid (identifiant, énergie, statut) avec constructeurs, destructeur et accesseurs, puis une classe DroidMemory (empreinte, expérience) qui ajoute la surcharge d'opérateurs.",
+    "features": [
+      "Classe Droid avec constructeurs et destructeur",
+      "Accesseurs et mutateurs",
+      "Classe DroidMemory et surcharge d'opérateurs",
+      "Gestion mémoire en C++"
+    ],
+    "stack": [
+      "C++"
+    ],
+    "domains": [
+      "programmation orientée objet"
+    ],
+    "year": 2026,
+    "repo": "EpitechPGE2-2025/G-PDG-300-COT-3-1-PDGD06-119",
+    "team": "solo"
+  },
+  {
+    "slug": "pdg-day07-cpp",
+    "title": "Piscine PDG — Jour 07 (C++)",
+    "tagline": "Héritage multiple et interfaces C++ autour de personnages de jeu de rôle.",
+    "description": "Exercices C++ sur l'héritage, y compris l'héritage multiple : Peasant, Knight, Enchanter, Priest et Paladin, avec chacun ses attaques et sa capacité spéciale, derrière une interface ICharacter.",
+    "features": [
+      "Interface ICharacter",
+      "Chaîne d'héritage Peasant → Knight / Enchanter → Priest → Paladin",
+      "Méthodes attack et special redéfinies par classe",
+      "Gestion de l'état des personnages"
+    ],
+    "stack": [
+      "C++"
+    ],
+    "domains": [
+      "programmation orientée objet"
+    ],
+    "year": 2026,
+    "repo": "EpitechPGE2-2025/G-PDG-300-COT-3-1-PDGD07-132",
+    "team": "solo"
+  },
+  {
+    "slug": "pdg-day08-cpp",
+    "title": "Piscine PDG — Jour 08 (C++)",
+    "tagline": "Hiérarchie de classes abstraites C++ autour de fruits, de noix et d'une boîte à fruits.",
+    "description": "Hiérarchie C++ sur l'héritage et les classes abstraites : IFruit, AFruit, ACitrus, ABerry, ANut, puis des classes concrètes (Lemon, Orange, BloodOrange, Grapefruit, Strawberry, Raspberry, Almond, Coconut). Le projet ajoute une FruitBox de capacité limitée et des utilitaires de tri et de manipulation (FruitUtils).",
+    "features": [
+      "Interface IFruit et classes abstraites intermédiaires",
+      "Huit fruits concrets avec état (épluché ou non)",
+      "FruitBox de capacité limitée",
+      "Utilitaires FruitUtils"
+    ],
+    "stack": [
+      "C++"
+    ],
+    "domains": [
+      "programmation orientée objet"
+    ],
+    "year": 2026,
+    "repo": "EpitechPGE2-2025/G-PDG-300-COT-3-1-PDGD08-132",
+    "team": "solo"
+  },
+  {
+    "slug": "pdg-day09-cpp",
+    "title": "Piscine PDG — Jour 09 (C++)",
+    "tagline": "Exceptions C++, interfaces et pointeur unique fait maison.",
+    "description": "Exercices C++ sur les exceptions et la gestion des ressources : un lister de répertoire derrière une interface IDirectoryLister, une version « sûre » qui lève des exceptions dédiées (OpenFailureException, NoMoreFileException), et une classe UniquePointer qui reproduit la sémantique de propriété unique.",
+    "features": [
+      "Interface IDirectoryLister et deux implémentations",
+      "Exceptions personnalisées imbriquées",
+      "UniquePointer : propriété unique d'un IObject",
+      "Gestion des ressources (RAII)"
+    ],
+    "stack": [
+      "C++"
+    ],
+    "domains": [
+      "programmation orientée objet"
+    ],
+    "year": 2026,
+    "repo": "EpitechPGE2-2025/G-PDG-300-COT-3-1-PDGD09-111",
+    "team": "solo"
+  },
+  {
+    "slug": "pdg-day11-rust",
+    "title": "Piscine PDG — Jour 11 (Rust)",
+    "tagline": "Premiers pas en Rust : syntaxe, ownership, structures et enums.",
+    "description": "Six exercices d'introduction à Rust : un premier binaire Cargo, des séquences de calcul, un calcul de jours de survie, l'ownership et l'emprunt (signature de contrats, équipement), un inventaire typé avec enum et un registre d'équipage.",
+    "features": [
+      "Projet Cargo et fonctions de base",
+      "Ownership et emprunts (ownership.rs)",
+      "Structures et enums (Item, ItemType, Chest)",
+      "Gestion de collections : ajout et retrait de membres d'équipage"
+    ],
+    "stack": [
+      "Rust",
+      "Cargo"
+    ],
+    "domains": [
+      "langage Rust"
+    ],
+    "year": 2026,
+    "repo": "EpitechPGE2-2025/G-PDG-300-COT-3-1-PDGD11-110",
+    "team": "solo"
+  },
+  {
+    "slug": "pdg-day12-rust",
+    "title": "Piscine PDG — Jour 12 (Rust)",
+    "tagline": "Exercices Rust sur les types Option, Result, les enums et les structures.",
+    "description": "Quatre exercices Rust : reconnaissance de nombres flottants valides, gestion de l'absence de valeur (null_paradox), résolution de recettes à partir d'un stock d'ingrédients (food_court) et décodage de transmissions selon un niveau de sécurité (space_enigma).",
+    "features": [
+      "Validation de chaînes numériques (is_number)",
+      "Gestion des valeurs optionnelles et des erreurs",
+      "Structures et enums : Recipe, Coordinates, Transmission, SecurityClass",
+      "Logique métier : disponibilité des ingrédients, choix d'un mode de transport"
+    ],
+    "stack": [
+      "Rust",
+      "Cargo"
+    ],
+    "domains": [
+      "langage Rust"
+    ],
+    "year": 2026,
+    "repo": "EpitechPGE2-2025/G-PDG-300-COT-3-1-PDGD12-108",
+    "team": "solo"
+  },
+  {
+    "slug": "c-object-system",
+    "title": "Rush 1 — objets en C",
+    "tagline": "Système d'objets en C pur : classes, constructeurs, opérateurs et conteneurs génériques.",
+    "description": "Reproduction d'un modèle orienté objet en C : une fonction new/delete générique pilotée par des descripteurs de classe (constructeur, destructeur, to_string, opérateurs binaires, comparateurs). Le projet implémente des classes concrètes (Point, Vertex, Int, Float, Char, Player) et des conteneurs génériques (Array) parcourables par itérateur.",
+    "features": [
+      "Allocation générique new / va_new / delete à partir de descripteurs de classe",
+      "Opérateurs binaires et comparateurs sous forme de pointeurs de fonction",
+      "Classes Point, Vertex, Int, Float, Char, Player",
+      "Conteneur Array générique avec itérateurs"
+    ],
+    "stack": [
+      "C"
+    ],
+    "domains": [
+      "programmation orientée objet",
+      "langage C"
+    ],
+    "year": 2026,
+    "repo": "EpitechPGE2-2025/G-PDG-300-COT-3-1-PDGRUSH1-14",
+    "team": "groupe"
+  },
+  {
+    "slug": "pushswap-checker",
+    "title": "Rush 2 — vérificateur push_swap",
+    "tagline": "Programme Haskell qui vérifie qu'une suite d'opérations push_swap trie bien une liste, avec un visualiseur CSFML en bonus.",
+    "description": "Le programme applique une suite d'opérations push_swap (sa, sb, sc, pa, pb, ra, rb, rr, rra, rrb, rrr) à une liste d'entiers et indique si la liste finale est triée. Il est écrit en Haskell. En bonus, un visualiseur en C avec CSFML affiche les deux piles et le résultat du tri.",
+    "features": [
+      "Interprétation des 11 opérations push_swap",
+      "Vérification du tri final de la liste A",
+      "Code Haskell découpé en modules (Main, Operators, Tool)",
+      "Bonus : visualiseur graphique en C/CSFML"
+    ],
+    "stack": [
+      "Haskell",
+      "C",
+      "CSFML",
+      "Make"
+    ],
+    "domains": [
+      "programmation fonctionnelle",
+      "algorithmique"
+    ],
+    "year": 2026,
+    "repo": "EpitechPGE2-2025/G-PDG-300-COT-3-1-PDGRUSH2-50",
+    "team": "groupe"
+  },
+  {
+    "slug": "bistromatic-vm",
+    "title": "Rush 3 — machine virtuelle à pile",
+    "tagline": "Machine virtuelle à pile en C++, avec opérandes typés de int8 à BigFloat.",
+    "description": "Interpréteur d'un petit langage d'assemblage à pile (push, pop, clear, swap, add, sub, mul, div, mod, assert, load, store, exit). Les opérandes sont typés (int8, int16, int32, int64, float, double) et créés par une OperandFactory derrière l'interface IOperand. En bonus, le projet ajoute des types BigInt et BigFloat en précision arbitraire. Les instructions sont réparties par une table de handlers, et les erreurs passent par une exception dédiée.",
+    "features": [
+      "Jeu d'instructions à pile avec vérification du nombre d'arguments",
+      "Opérandes typés via IOperand et OperandFactory",
+      "Bonus : BigInt et BigFloat en précision arbitraire",
+      "Lecture depuis un fichier ou l'entrée standard, gestion d'erreurs par exceptions"
+    ],
+    "stack": [
+      "C++",
+      "Make"
+    ],
+    "domains": [
+      "programmation orientée objet",
+      "compilation et interprètes"
+    ],
+    "year": 2026,
+    "repo": "EpitechPGE2-2025/G-PDG-300-COT-3-1-PDGRUSH3-42",
+    "team": "groupe"
+  },
+  {
+    "slug": "mygkrellm",
+    "title": "Rush 4 — moniteur système",
+    "tagline": "Moniteur système modulaire en C++, avec affichage texte (ncurses) ou graphique (SFML).",
+    "description": "Moniteur système façon GKrellm, construit autour des interfaces IModule et IDisplay. Chaque module lit une information système (CPU, RAM, disques, réseau, processus, batterie, noyau et OS, utilisateur et machine, date et heure) depuis /proc, /sys, uname ou statvfs. Le programme les affiche au choix en mode texte avec ncurses (-t) ou en mode graphique avec SFML (-g).",
+    "features": [
+      "Modules CPU, RAM, disques, réseau, processus, batterie, OS/noyau, hôte/utilisateur, date/heure",
+      "Lecture des données dans /proc, /sys/class/power_supply, uname et statvfs",
+      "Deux affichages interchangeables : ncurses et SFML",
+      "Architecture par interfaces IModule / IDisplay"
+    ],
+    "stack": [
+      "C++",
+      "ncurses",
+      "SFML",
+      "Linux /proc",
+      "Make"
+    ],
+    "domains": [
+      "systèmes",
+      "programmation orientée objet"
+    ],
+    "year": 2026,
+    "repo": "EpitechPGE2-2025/G-PDG-300-COT-3-1-PDGRUSH4-9",
+    "team": "groupe"
+  },
+  {
+    "slug": "sensai-care",
+    "title": "SENSAI Care",
+    "tagline": "Assistant IA local d'accompagnement à domicile, construit directement sur l'API HTTP d'Ollama.",
+    "description": "SENSAI Care aide une personne âgée, un patient en rééducation ou un aidant à comprendre ses documents de soins, organiser ses rendez-vous et programmer des rappels. Tout tourne en local avec Ollama, sans framework LLM. Le chat (`sensai chat`) répond en citant ses sources, extrait les consignes d'un document en vérifiant chaque valeur dans le texte source, et peut lancer une boucle ReAct ou une équipe d'agents. Le projet n'est pas un dispositif médical.\n\nLe code est découpé en quatre tranches indépendantes assemblées par un point de composition unique, avec des règles d'import vérifiées par des tests. J'étais responsable de la tranche P2 « Knowledge & Web » : ingestion TXT/Markdown/PDF, recherche hybride vecteur + mots-clés sur SQLite FTS5, citations, abstention, reranking, décomposition de requêtes. J'ai aussi fait le prototype d'application web (`sensai-web`). Toutes les écritures passent par une validation humaine, les données personnelles sont masquées avant l'envoi au modèle, et les événements sont consignés dans un journal d'audit chaîné par hachage.",
+    "features": [
+      "Recherche documentaire hybride (embeddings nomic-embed-text + SQLite FTS5) avec citations et abstention, MRR 0,81 mesuré sur 40 questions",
+      "Extraction sourcée des consignes d'un document, chaque valeur étant revérifiée par le code avant validation",
+      "Agents : boucle ReAct (/mission), multi-agent (/equipe), serveurs MCP",
+      "Garde-fous : validation humaine par défaut, politique médicale YAML, masquage des données personnelles, journal d'audit chaîné par hachage",
+      "Prototype d'application web patient/aidant (serveur HTTP de la bibliothèque standard) et plus de 3 500 tests pytest"
+    ],
+    "stack": [
+      "Python",
+      "Ollama",
+      "SQLite (FTS5)",
+      "pydantic",
+      "httpx",
+      "NumPy",
+      "pypdf",
+      "Typer",
+      "Rich",
+      "PyYAML",
+      "MCP",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "pytest",
+      "mypy",
+      "ruff"
+    ],
+    "domains": [
+      "IA",
+      "LLM",
+      "RAG",
+      "agents",
+      "santé",
+      "architecture logicielle"
+    ],
+    "year": 2026,
+    "repo": "EpitechPGE3-2026/G-AIA-500-COT-5-1-sensai-5",
+    "team": "groupe"
+  },
+  {
+    "slug": "mypgp",
+    "title": "my_pgp",
+    "tagline": "Outil en ligne de commande qui chiffre avec XOR, AES, RSA, ElGamal, X25519 et deux schémas hybrides PGP, tous recodés en Python sans dépendance.",
+    "description": "my_pgp chiffre et déchiffre des messages lus sur l'entrée standard. Tous les algorithmes sont implémentés à la main avec la seule bibliothèque standard de Python : XOR, AES-128/192/256 (tables, key schedule, état, bloc et flux), RSA avec génération de clés, ainsi que les schémas hybrides pgp-xor et pgp-aes, où la clé symétrique est chiffrée par RSA. Le code contient aussi des modules ElGamal et X25519 (RFC 7748) branchés dans la ligne de commande.\n\nLe projet valide les clés avant de lire l'entrée et suit des codes de sortie stricts. Il est vérifié par des tests unittest sur les vecteurs officiels FIPS-197. Les limites imposées par le sujet (ECB, bourrage par zéros, RSA sans bourrage) sont documentées. En bonus, trois interfaces pilotent le binaire : terminal, démonstration web locale et interface curses.",
+    "features": [
+      "AES-128/192/256 implémenté de zéro et vérifié sur les vecteurs FIPS-197",
+      "RSA avec génération de paires de clés, et chiffrement hybride RSA + XOR ou RSA + AES façon PGP",
+      "Modules ElGamal et X25519 (Curve25519, RFC 7748)",
+      "Plus de 130 tests unittest, validation stricte des arguments, code de sortie 84 en cas d'erreur",
+      "Bonus : interface terminal, démonstration web locale et interface curses"
+    ],
+    "stack": [
+      "Python",
+      "unittest",
+      "curses",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Make",
+      "Bash"
+    ],
+    "domains": [
+      "cryptographie",
+      "cybersécurité",
+      "algorithmique"
+    ],
+    "year": 2026,
+    "repo": "EpitechPGE3-2026/G-CNA-500-COT-5-1-mypgp-10",
+    "team": "groupe"
+  },
+  {
+    "slug": "brochure-mypgp",
+    "title": "Brochure MyPGP — Innov'Code 2025",
+    "tagline": "Brochure grand public présentant le projet MyPGP à l'exposition étudiante Innov'Code 2025.",
+    "description": "Brochure d'une page écrite pour présenter MyPGP aux visiteurs d'Innov'Code 2025, l'exposition des projets étudiants d'Epitech Bénin. Elle explique sans jargon pourquoi un email non chiffré peut être lu par les serveurs qu'il traverse, et ce que fait PGP. Elle montre un message en clair à côté de sa version chiffrée, puis présente MyPGP : chiffrer un texte ou un fichier, le déchiffrer et créer ses clés en une commande, avec des algorithmes recodés sans bibliothèque de sécurité toute faite.",
+    "features": [
+      "Vulgarisation du chiffrement et de PGP pour un public non technique",
+      "Exemple visuel : message en clair face au message chiffré",
+      "Usages concrets : entreprise, cabinet médical, journaliste",
+      "Présentation de la démarche : recoder les algorithmes pour comprendre ce qui rend un système sûr"
+    ],
+    "stack": [
+      "PDF"
+    ],
+    "domains": [
+      "communication",
+      "cryptographie"
+    ],
+    "year": 2026,
+    "repo": "EpitechPGE3-2026/G-PRO-510-COT-5-1-brochure-123",
+    "team": "solo"
+  },
+  {
+    "slug": "devils-advocate",
+    "title": "Document de position — antitriche par IA",
+    "tagline": "Note argumentée à une commission universitaire fictive sur le déploiement d'un système antitriche fondé sur l'IA.",
+    "description": "Document de position de six pages, écrit au nom des étudiants pour la commission d'intégrité académique d'une université fictive. La thèse défendue est un déploiement conditionnel : autoriser un pilote limité dans le temps, ne collecter que les données nécessaires, traiter les résultats de l'IA comme des alertes et non comme des verdicts, et garantir un recours humain.\n\nL'argumentation s'appuie sur des études chiffrées (fraude déclarée aux examens en ligne, perception de la télésurveillance par les étudiants). Les types d'argument utilisés sont annotés dans le texte.",
+    "features": [
+      "Thèse nuancée : un déploiement conditionnel plutôt qu'un refus",
+      "Argumentation fondée sur des études et des chiffres sourcés",
+      "Recommandations concrètes : pilote limité, minimisation des données, contrôle humain, droit de recours",
+      "Types d'argument annotés (par exemple le raisonnement de cause à effet)"
+    ],
+    "stack": [
+      "PDF"
+    ],
+    "domains": [
+      "communication",
+      "éthique",
+      "IA"
+    ],
+    "year": 2026,
+    "repo": "EpitechPGE3-2026/G-PRO-510-COT-5-1-devilsadvocate-38",
+    "team": "solo"
+  },
+  {
+    "slug": "bloodhound",
+    "title": "BLOODHOUND — Red Team Active Directory",
+    "tagline": "Audit d'intrusion de deux forêts Active Directory en laboratoire : 18 flags sur 18, jusqu'à Domain Admin.",
+    "description": "Projet de Red Team mené sur le laboratoire de l'école : compromission complète de deux domaines Active Directory (HOUNDLABS.EPI et SECRET.HOUNDLABS.EPI), dans un périmètre et des règles d'engagement définis. Le dépôt contient le rapport d'audit (résumé exécutif, analyse technique, correspondance MITRE ATT&CK, CVSS, indicateurs de compromission, remédiation), un journal d'opérations horodaté qui sert de chaîne de preuve, et 18 writeups reproductibles, un par vulnérabilité.\n\nLa chaîne d'attaque couvre l'énumération LDAP, l'AS-REP roasting, le Kerberoasting, l'abus de délégations Kerberos (dont RBCD), les mots de passe GPP dans SYSVOL, l'abus d'ACL et l'extraction NTDS. Les artefacts sensibles (dumps, tickets, configuration VPN) ont été retirés du dépôt.",
+    "features": [
+      "Rapport d'audit complet : résumé exécutif, MITRE ATT&CK, scores CVSS, IoC et plan de remédiation",
+      "18 writeups pédagogiques en français, dans l'ordre de la kill chain",
+      "Journal d'opérations horodaté : commandes et sorties réelles comme chaîne de preuve",
+      "Techniques Kerberos (AS-REP roasting, Kerberoasting, délégation, RBCD) et abus d'ACL Active Directory",
+      "Supports de soutenance : présentation, guide et glossaire"
+    ],
+    "stack": [
+      "Active Directory",
+      "Kerberos",
+      "BloodHound",
+      "NetExec",
+      "Impacket",
+      "Rubeus",
+      "Evil-WinRM",
+      "Certipy",
+      "bloodyAD",
+      "Hashcat",
+      "Nmap",
+      "Markdown",
+      "Pandoc"
+    ],
+    "domains": [
+      "cybersécurité",
+      "pentest",
+      "Active Directory"
+    ],
+    "year": 2026,
+    "repo": "EpitechPGE3-2026/G-SEC-500-COT-5-1-bloodhound-3",
+    "team": "groupe"
+  },
+  {
+    "slug": "dashboard",
+    "title": "Dashboard",
+    "tagline": "Tableau de bord personnalisable fait de widgets reliés à des services externes (météo, RSS, crypto, GitHub, Spotify…).",
+    "description": "Application full-stack où chaque utilisateur compose sa page à partir de widgets connectés à des services externes. Chaque widget a ses propres réglages et son propre rythme de rafraîchissement, et la disposition est enregistrée par utilisateur. L'application gère l'inscription avec confirmation par email, la connexion par session, la liaison des comptes GitHub et Spotify en OAuth 2.0, une page d'administration et un catalogue `/about.json` généré automatiquement.\n\nCôté serveur, chaque service est un dossier découvert au démarrage, qui exporte ses widgets, ses paramètres typés et sa fonction de récupération des données : ajouter un service ne touche pas au code partagé. Côté sécurité : mots de passe hachés avec bcrypt, tokens OAuth chiffrés en AES-256-GCM, protection SSRF sur les flux RSS, connexion limitée en débit et validation de toutes les entrées côté serveur. Toute la pile démarre avec une seule commande Docker Compose.",
+    "features": [
+      "7 services et 14 widgets : Open-Meteo, RSS, CoinGecko, JokeAPI, animaux, GitHub, Spotify",
+      "OAuth 2.0 GitHub et Spotify, avec tokens chiffrés au repos et renouvellement automatique",
+      "Grille et glisser-déposer codés à la main, rafraîchissement par widget, nouvelle tentative automatique en cas d'échec",
+      "Registre de services découvert au démarrage, avec catalogue /about.json généré",
+      "Page d'administration (rôles, suspension, suppression) et tests node:test et Jest"
+    ],
+    "stack": [
+      "JavaScript",
+      "Node.js",
+      "Express",
+      "React",
+      "React Router",
+      "PostgreSQL",
+      "express-session",
+      "bcrypt",
+      "Nodemailer",
+      "Docker",
+      "Docker Compose",
+      "Mailpit",
+      "Jest"
+    ],
+    "domains": [
+      "web",
+      "full-stack",
+      "sécurité applicative"
+    ],
+    "year": 2026,
+    "repo": "EpitechPGE3-2026/G-WEB-500-COT-5-1-dashboard-27",
+    "team": "groupe"
+  },
+  {
+    "slug": "area",
+    "title": "AREA — plateforme d'automatisation",
+    "tagline": "Dossier d'architecture d'une plateforme d'automatisation type IFTTT/Zapier, au jalon Plan.",
+    "description": "AREA est une plateforme d'automatisation où un utilisateur relie ses comptes de services tiers et compose des workflows : un événement détecté dans un service (Action) déclenche des tâches dans d'autres services (REActions). Le projet prévoit un serveur d'application, un client web (builder de workflows) et une application Android.\n\nLe dépôt est au jalon Plan : il ne contient pas encore de code applicatif, et les technologies ne sont pas encore choisies. Il contient l'architecture (vue d'ensemble, modèle de workflow, modèle de données, authentification, hooks, exécution et gestion des échecs), six ADR, le contrat d'API OpenAPI à rédiger avant l'implémentation, le découpage en quatre pôles et les conventions de contribution.",
+    "features": [
+      "Architecture en trois composants (serveur, client web, client Android), avec toute la logique métier sur le serveur",
+      "Six ADR : monorepo, structure par responsabilité, contrat OpenAPI d'abord, logique côté serveur, stratégie Git, modèle de workflow déclaratif sans évaluation de code",
+      "Documentation du modèle de workflow, du modèle de données, de l'authentification, des hooks et de la découverte des services (about.json)",
+      "Conventions d'équipe : CONTRIBUTING, guide d'ajout d'un service, modèles d'issues et de PR, CODEOWNERS",
+      "Jalons et découpage des tâches en quatre pôles (serveur, moteur, web, mobile et plateforme)"
+    ],
+    "stack": [
+      "Markdown",
+      "Mermaid",
+      "OpenAPI",
+      "GitHub"
+    ],
+    "domains": [
+      "architecture logicielle",
+      "web",
+      "mobile",
+      "gestion de projet"
+    ],
+    "year": 2026,
+    "repo": "EpitechPGE3-2026/G-YEP-500-COT-5-1-area-5",
+    "team": "solo"
+  },
+  {
+    "slug": "rapport-stage-wall-africa",
+    "title": "Rapport de stage — Wall Africa",
+    "tagline": "Rapport de stage de 3e année chez Wall Africa : refonte du site web, newsletter, guide utilisateur et gestion de tournois.",
+    "description": "Rapport de stage de 18 pages sur un stage effectué chez Wall Africa en 2025. La mission principale était la refonte du site web de l'entreprise, pour améliorer son image, sa visibilité et sa cohérence avec son identité.\n\nLe rapport décrit aussi le développement d'une newsletter pour un client externe, la rédaction d'un guide utilisateur et le développement d'un projet de gestion de tournois. Il présente les compétences techniques travaillées (HTML, CSS, JavaScript, Laravel) et les compétences transversales (gestion d'équipe, gestion de projet).",
+    "features": [
+      "Refonte du site web de Wall Africa",
+      "Développement d'une newsletter pour un client externe",
+      "Rédaction d'un guide utilisateur",
+      "Projet de gestion de tournois"
+    ],
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Laravel"
+    ],
+    "domains": [
+      "web",
+      "stage",
+      "communication"
+    ],
+    "year": 2025,
+    "repo": "EpitechPGE2-2025/G-PRO-300-COT-3-1-g3internship-45",
+    "team": "solo"
+  },
+  {
+    "slug": "secured",
+    "title": "Secured — table de hachage",
+    "tagline": "Table de hachage en C avec fonction de hachage personnalisée, insertion, recherche, suppression et dump.",
+    "description": "Implémentation d'une table de hachage en C : création avec une fonction de hachage et une taille données, insertion clé-valeur avec gestion des collisions par listes chaînées, recherche, suppression, affichage complet et destruction.",
+    "features": [
+      "Fonction de hachage personnalisée",
+      "ht_insert, ht_search, ht_delete",
+      "Gestion des collisions par chaînage",
+      "ht_dump et libération mémoire"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "structures de données",
+      "langage C"
+    ],
+    "year": 2025,
+    "repo": "EpitechPGEPromo2029/B-CPE-110-COT-1-1-secured-estelle.gossou",
+    "team": "groupe"
+  },
+  {
+    "slug": "robot-factory",
+    "title": "Robot Factory — assembleur Corewar",
+    "tagline": "Assembleur en C qui traduit un champion Corewar écrit en assembleur (.s) en bytecode (.cor).",
+    "description": "Robot Factory est l'assembleur du projet Corewar : il lit le code source d'un champion, analyse l'en-tête (nom, commentaire) et chaque instruction, contrôle les types de paramètres (registre, direct, indirect) d'après la table des opcodes, puis écrit le fichier binaire .cor, taille du programme comprise.",
+    "features": [
+      "Table des 16 opcodes Corewar (live, ld, st, add, sub, and, or, xor, zjmp, ldi, sti, fork…)",
+      "Analyse de l'en-tête et du corps du champion",
+      "Encodage des types de paramètres et écriture binaire en .cor",
+      "Bibliothèque de chaînes recodée (my_strtok, my_strchr…)"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "langage C",
+      "compilation et interprètes",
+      "systèmes"
+    ],
+    "year": 2025,
+    "repo": "EpitechPGEPromo2029/B-CPE-200-COT-2-1-robotfactory-david.agbeci",
+    "team": "groupe"
+  },
+  {
+    "slug": "solo-stumper-01",
+    "title": "Solo Stumper 01 — compter les mots",
+    "tagline": "Exercice chronométré en C : compter les occurrences des mots d'une chaîne.",
+    "description": "Programme C qui découpe une chaîne en mots et compte leurs occurrences, avec my_strdup et my_strncmp faits maison.",
+    "features": [
+      "Découpage en mots",
+      "Comptage d'occurrences",
+      "Fonctions de chaînes recodées"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "langage C",
+      "algorithmique"
+    ],
+    "year": 2025,
+    "repo": "EpitechPGEPromo2029/B-CPE-210-COT-2-1-solostumper01-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "solo-stumper-02",
+    "title": "Solo Stumper 02 — anagrammes",
+    "tagline": "Exercice chronométré en C : détection d'anagrammes.",
+    "description": "Le programme normalise deux chaînes puis indique si ce sont des anagrammes. Il gère le cas où il manque des arguments.",
+    "features": [
+      "Normalisation des chaînes",
+      "Comparaison d'anagrammes",
+      "Gestion des erreurs"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "langage C",
+      "algorithmique"
+    ],
+    "year": 2025,
+    "repo": "EpitechPGEPromo2029/B-CPE-210-COT-2-1-solostumper02-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "solo-stumper-03",
+    "title": "Solo Stumper 03 — FazzBizz",
+    "tagline": "Exercice chronométré en C : variante de FizzBuzz sur un intervalle.",
+    "description": "Variante de FizzBuzz (« Fazz ») sur un intervalle passé en argument, avec contrôle de l'ordre et de la validité des bornes.",
+    "features": [
+      "Parcours d'un intervalle",
+      "Règles de divisibilité",
+      "Contrôle des arguments"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "langage C",
+      "algorithmique"
+    ],
+    "year": 2025,
+    "repo": "EpitechPGEPromo2029/B-CPE-210-COT-2-1-solostumper03-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "solo-stumper-04",
+    "title": "Solo Stumper 04 — geekNameFormatter",
+    "tagline": "Exercice chronométré en C : reformater une chaîne en « geek name ».",
+    "description": "Programme C qui transforme la chaîne passée en argument selon les règles du formateur de « geek name », avec un message d'usage sur stderr.",
+    "features": [
+      "Transformation caractère par caractère",
+      "Message d'usage",
+      "Écriture bas niveau avec write"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "langage C",
+      "algorithmique"
+    ],
+    "year": 2025,
+    "repo": "EpitechPGEPromo2029/B-CPE-210-COT-2-1-solostumper04-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "solo-stumper-05",
+    "title": "Solo Stumper 05 — rostring",
+    "tagline": "Exercice chronométré en C : faire tourner les mots d'une chaîne.",
+    "description": "Implémentation de rostring : le premier mot de la chaîne est déplacé à la fin, et les espaces superflus sont normalisés.",
+    "features": [
+      "Repérage des mots",
+      "Rotation du premier mot",
+      "Normalisation des espaces"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "langage C",
+      "algorithmique"
+    ],
+    "year": 2025,
+    "repo": "EpitechPGEPromo2029/B-CPE-210-COT-2-1-solostumper05-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "solo-stumper-06",
+    "title": "Solo Stumper 06 — carte de score de golf",
+    "tagline": "Exercice chronométré en C : calculer une carte de score de golf.",
+    "description": "Programme C qui découpe une liste de scores séparés par des virgules et calcule une carte de score de golf.",
+    "features": [
+      "Découpage d'une liste séparée par des virgules",
+      "Validation numérique",
+      "Calcul de score"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "langage C",
+      "algorithmique"
+    ],
+    "year": 2025,
+    "repo": "EpitechPGEPromo2029/B-CPE-210-COT-2-1-solostumper06-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "solo-stumper-07",
+    "title": "Solo Stumper 07 — nombres premiers",
+    "tagline": "Exercice chronométré en C : lister les nombres premiers d'un intervalle.",
+    "description": "Programme C qui affiche les nombres premiers compris entre deux bornes passées en argument, après vérification des entrées.",
+    "features": [
+      "Test de primalité (my_is_prime)",
+      "Parcours d'un intervalle",
+      "Validation des arguments"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "langage C",
+      "algorithmique"
+    ],
+    "year": 2025,
+    "repo": "EpitechPGEPromo2029/B-CPE-210-COT-2-1-solostumper07-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "solo-stumper-08",
+    "title": "Solo Stumper 08 — GPA calculator",
+    "tagline": "Exercice chronométré en C : découper une entrée tabulée et calculer un GPA.",
+    "description": "Programme C qui découpe des lignes séparées par des tabulations et calcule une moyenne de type GPA, avec des utilitaires de chaînes faits maison (my_str_to_word_array, mini_printf).",
+    "features": [
+      "Découpage de chaînes sur les tabulations",
+      "Calcul de GPA",
+      "Utilitaires de chaînes faits maison"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "langage C",
+      "algorithmique"
+    ],
+    "year": 2025,
+    "repo": "EpitechPGEPromo2029/B-CPE-210-COT-2-1-solostumper08-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "solo-stumper-09",
+    "title": "Solo Stumper 09 — calcul de moyenne (GPA)",
+    "tagline": "Exercice chronométré en C : calculer une moyenne pondérée de type GPA.",
+    "description": "Petit programme C qui lit les notes passées en argument et calcule une moyenne de type GPA.",
+    "features": [
+      "Lecture des arguments",
+      "Calcul de moyenne",
+      "Affichage du résultat"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "langage C",
+      "algorithmique"
+    ],
+    "year": 2025,
+    "repo": "EpitechPGEPromo2029/B-CPE-210-COT-2-1-solostumper09-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "solo-stumper-10",
+    "title": "Solo Stumper 10 — anagrammes",
+    "tagline": "Exercice chronométré en C : dire si deux chaînes sont des anagrammes.",
+    "description": "Le programme compare deux chaînes passées en argument et affiche « anagram! » ou un message négatif. Il signale les arguments manquants sur la sortie d'erreur.",
+    "features": [
+      "Comparaison de deux chaînes",
+      "Détection d'anagrammes",
+      "Messages d'erreur sur stderr"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "langage C",
+      "algorithmique"
+    ],
+    "year": 2025,
+    "repo": "EpitechPGEPromo2029/B-CPE-210-COT-2-1-solostumper10-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "stumper-7",
+    "title": "Stumper 7",
+    "tagline": "Exercice chronométré en C : afficher des nombres en grands chiffres à partir d'un motif.",
+    "description": "Exercice court en C : le programme affiche des chiffres en ASCII art, en remplaçant le caractère du motif par celui passé en argument, avec gestion des erreurs d'arguments.",
+    "features": [
+      "Chiffres en ASCII art",
+      "Caractère de remplacement passé en argument",
+      "Gestion des erreurs d'arguments"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "langage C",
+      "algorithmique"
+    ],
+    "year": 2025,
+    "repo": "EpitechPGEPromo2029/B-CPE-210-COT-2-1-stumper7-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "chocolatine",
+    "title": "Chocolatine — CI GitHub Actions",
+    "tagline": "Pipeline d'intégration continue GitHub Actions pour un projet C : norme, compilation, tests, fonctions interdites et miroir.",
+    "description": "Chocolatine ajoute un workflow GitHub Actions à un projet C (ici l'assembleur Corewar). Le pipeline enchaîne la vérification du coding style Epitech dans son conteneur officiel, la compilation avec contrôle de la présence des exécutables, les tests unitaires, la recherche de fonctions interdites, puis le push vers un dépôt miroir via une clé SSH stockée en secret.",
+    "features": [
+      "Vérification du coding style dans un conteneur dédié",
+      "Compilation et contrôle de la présence des exécutables",
+      "Exécution des tests avec timeout",
+      "Détection des fonctions interdites",
+      "Miroir automatique du dépôt sur push"
+    ],
+    "stack": [
+      "GitHub Actions",
+      "YAML",
+      "Docker",
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "devops",
+      "CI/CD"
+    ],
+    "year": 2025,
+    "repo": "EpitechPGEPromo2029/B-DOP-200-COT-2-1-chocolatine-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "popeye",
+    "title": "Popeye — conteneurisation d'une application de vote",
+    "tagline": "Conteneurisation d'une application de vote en cinq services orchestrés par Docker Compose.",
+    "description": "Popeye conteneurise une application de vote distribuée : une interface de vote en Flask, Redis comme file d'attente, un worker Java qui transfère les votes vers PostgreSQL, et une page de résultats en Node.js/Socket.IO. Le dépôt contient un Dockerfile par service (dont un build Maven en plusieurs étapes pour le worker) et un docker-compose.yml qui définit trois réseaux isolés, un volume persistant et le schéma SQL initial.",
+    "features": [
+      "Un Dockerfile par service, dont un build multi-stage Maven",
+      "Docker Compose : 5 services, politique de redémarrage, dépendances",
+      "Trois réseaux séparés (poll, result, back)",
+      "Volume PostgreSQL persistant et schéma initial"
+    ],
+    "stack": [
+      "Docker",
+      "Docker Compose",
+      "Python",
+      "Flask",
+      "Redis",
+      "Java",
+      "Maven",
+      "Node.js",
+      "Express",
+      "Socket.IO",
+      "PostgreSQL"
+    ],
+    "domains": [
+      "devops",
+      "conteneurs"
+    ],
+    "year": 2025,
+    "repo": "EpitechPGEPromo2029/B-DOP-200-COT-2-1-popeye-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "105demography",
+    "title": "105demography",
+    "tagline": "Lecture et découpage d'un fichier de données démographiques en C.",
+    "description": "Programme C qui ouvre le fichier CSV de données démographiques du sujet et le découpe en lignes et en champs. Les calculs du sujet ne sont pas présents dans le code rendu.",
+    "features": [
+      "Lecture du fichier CSV",
+      "Découpage en lignes et en champs",
+      "Message d'usage"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "mathématiques",
+      "langage C"
+    ],
+    "year": 2025,
+    "repo": "EpitechPGEPromo2029/B-MAT-100-COT-1-1-105demography-david.agbeci",
+    "team": "groupe"
+  },
+  {
+    "slug": "106bombyx",
+    "title": "106bombyx — croissance de population",
+    "tagline": "Modèle de croissance logistique d'une population de vers à soie, tracé avec gnuplot.",
+    "description": "Programme Python qui simule l'évolution d'une population selon un modèle logistique : soit génération par génération pour un taux donné, soit en balayant le taux de croissance entre deux générations. Un script gnuplot trace les données en sortie.",
+    "features": [
+      "Suite logistique sur 100 générations",
+      "Balayage du taux de croissance k",
+      "Tracé gnuplot",
+      "Gestion des arguments et de l'usage"
+    ],
+    "stack": [
+      "Python",
+      "gnuplot"
+    ],
+    "domains": [
+      "mathématiques"
+    ],
+    "year": 2025,
+    "repo": "EpitechPGEPromo2029/B-MAT-200-COT-2-1-106bombyx-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "107transfer",
+    "title": "107transfer — fonctions de transfert",
+    "tagline": "Évaluation de fonctions de transfert (quotients de polynômes) sur un intervalle.",
+    "description": "Programme Python qui parse des polynômes (numérateurs et dénominateurs) et évalue le produit des fonctions de transfert correspondantes sur un intervalle de valeurs. Il contient des tests unitaires.",
+    "features": [
+      "Parsing de polynômes",
+      "Évaluation de fonctions de transfert",
+      "Gestion des erreurs d'entrée",
+      "Tests unitaires"
+    ],
+    "stack": [
+      "Python",
+      "NumPy"
+    ],
+    "domains": [
+      "mathématiques"
+    ],
+    "year": 2025,
+    "repo": "EpitechPGEPromo2029/B-MAT-200-COT-2-1-107transfer-stella.gbaguidi",
+    "team": "groupe"
+  },
+  {
+    "slug": "108trigo",
+    "title": "108trigo — fonctions de matrices",
+    "tagline": "Calcul de exp, cos, sin, cosh et sinh d'une matrice carrée par séries entières.",
+    "description": "Programme Python qui construit une matrice carrée à partir des coefficients passés en argument et calcule EXP, COS, SIN, COSH ou SINH de cette matrice par développement en série. Les opérations matricielles sont écrites à la main.",
+    "features": [
+      "Opérations matricielles faites main (addition, produit, puissance)",
+      "Séries entières pour exp, cos, sin, cosh, sinh",
+      "Validation des arguments",
+      "Affichage formaté de la matrice"
+    ],
+    "stack": [
+      "Python"
+    ],
+    "domains": [
+      "mathématiques"
+    ],
+    "year": 2025,
+    "repo": "EpitechPGEPromo2029/B-MAT-200-COT-2-1-108trigo-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "109titration",
+    "title": "109titration — dosage acido-basique",
+    "tagline": "Recherche du point d'équivalence d'un titrage pH à partir d'un fichier CSV, par dérivées et interpolation.",
+    "description": "Programme Python qui lit des mesures de titrage (volume, pH) dans un CSV, calcule la dérivée première puis la dérivée seconde, et estime le point d'équivalence par interpolation linéaire. Il gère les erreurs (fichier invalide, valeurs négatives ou non numériques).",
+    "features": [
+      "Lecture et validation d'un fichier CSV",
+      "Dérivée première et dérivée seconde",
+      "Interpolation linéaire du point d'équivalence",
+      "Gestion des cas d'erreur"
+    ],
+    "stack": [
+      "Python"
+    ],
+    "domains": [
+      "mathématiques"
+    ],
+    "year": 2025,
+    "repo": "EpitechPGEPromo2029/B-MAT-200-COT-2-1-109titration-david.agbeci",
+    "team": "groupe"
+  },
+  {
+    "slug": "110borwein",
+    "title": "110borwein — intégration numérique",
+    "tagline": "Calcul des intégrales de Borwein par les méthodes du point milieu, des trapèzes et de Simpson.",
+    "description": "Programme Python qui approxime les intégrales de Borwein avec trois méthodes d'intégration numérique (point milieu, trapèzes, Simpson) et affiche pour chacune l'écart avec π/2. En bonus, une interface Tkinter.",
+    "features": [
+      "Méthode du point milieu",
+      "Méthode des trapèzes",
+      "Méthode de Simpson",
+      "Écart à π/2 affiché pour chaque méthode",
+      "Bonus : interface Tkinter"
+    ],
+    "stack": [
+      "Python",
+      "Tkinter"
+    ],
+    "domains": [
+      "mathématiques"
+    ],
+    "year": 2025,
+    "repo": "EpitechPGEPromo2029/B-MAT-200-COT-2-1-110borwein-moktar.vodounnon",
+    "team": "groupe"
+  },
+  {
+    "slug": "email-argumente",
+    "title": "Email argumenté",
+    "tagline": "Réponse professionnelle à un client après l'omission d'une faille dans un rapport d'audit.",
+    "description": "Email rédigé dans le rôle d'un analyste en sécurité : il remercie le client de son retour, reconnaît l'omission d'une faille dans le rapport d'audit, explique les mesures correctives et joint le rapport mis à jour.",
+    "features": [
+      "Gestion d'une réclamation client",
+      "Reconnaissance de l'erreur et mesures correctives",
+      "Ton professionnel et structure d'email"
+    ],
+    "stack": [
+      "PDF"
+    ],
+    "domains": [
+      "communication",
+      "cybersécurité"
+    ],
+    "year": 2025,
+    "repo": "EpitechPGEPromo2029/B-PRO-100-COT-1-1-arguedmail-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "trois-emails-candidature",
+    "title": "Trois emails de candidature",
+    "tagline": "Série de trois emails professionnels : candidature à un stage, relance, puis remerciement après l'entretien.",
+    "description": "Trois emails qui suivent une candidature à un stage en développement logiciel : l'envoi de la candidature avec CV, la relance pour connaître l'avancement, puis le remerciement après l'entretien.",
+    "features": [
+      "Email de candidature",
+      "Email de relance",
+      "Email de remerciement après entretien"
+    ],
+    "stack": [
+      "PDF"
+    ],
+    "domains": [
+      "communication"
+    ],
+    "year": 2025,
+    "repo": "EpitechPGEPromo2029/B-PRO-200-COT-2-1-3emails-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "memo-minishell",
+    "title": "Mémo de clôture de projet",
+    "tagline": "Mémo de chef de projet qui fait le bilan du projet Minishell et planifie les corrections.",
+    "description": "Mémo interne rédigé dans le rôle d'un chef de projet IT pour l'équipe Minishell. Il fait le bilan de ce qui fonctionne (commandes internes et externes, absence de corruption mémoire), liste ce qui manque (redirections, pipes, gestion des signaux) et fixe une réunion de suivi.",
+    "features": [
+      "Format de mémo professionnel",
+      "Bilan des fonctionnalités livrées et manquantes",
+      "Plan d'action et réunion de suivi"
+    ],
+    "stack": [
+      "PDF"
+    ],
+    "domains": [
+      "communication",
+      "gestion de projet"
+    ],
+    "year": 2025,
+    "repo": "EpitechPGEPromo2029/B-PRO-200-COT-2-1-memo-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "user-guide-elearning",
+    "title": "Guide utilisateur — e-learning",
+    "tagline": "Manuel illustré expliquant comment accéder aux cours en ligne de l'intranet Epitech.",
+    "description": "Guide utilisateur de quatre pages, avec captures d'écran annotées, qui explique pas à pas comment se connecter à l'intranet Epitech, trouver la section e-learning et suivre les modules de chaque semestre.",
+    "features": [
+      "Présentation de l'e-learning",
+      "Connexion à l'intranet pas à pas",
+      "Captures d'écran annotées",
+      "Navigation par semestre et par module"
+    ],
+    "stack": [
+      "PDF"
+    ],
+    "domains": [
+      "communication",
+      "documentation"
+    ],
+    "year": 2025,
+    "repo": "EpitechPGEPromo2029/B-PRO-200-COT-2-1-userguide-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "bootstrap-minishell1",
+    "title": "Bootstrap Minishell 1",
+    "tagline": "Exercices préparatoires aux processus UNIX : fork, execve, wait, getpid.",
+    "description": "Exercices de découverte des processus en C avant le Minishell : créer un processus fils, exécuter un programme avec execve, attendre la fin du fils et afficher les identifiants de processus.",
+    "features": [
+      "fork et getpid / getppid",
+      "execve",
+      "wait / waitpid"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "systèmes",
+      "langage C"
+    ],
+    "year": 2025,
+    "repo": "EpitechPGEPromo2029/B-PSU-200-COT-2-1-bsminishell1-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "minishell1",
+    "title": "Minishell 1",
+    "tagline": "Interpréteur de commandes UNIX en C : prompt, PATH, fork/execve et builtins.",
+    "description": "Shell minimal en C : affichage d'un prompt avec le répertoire courant, découpage de la commande, recherche de l'exécutable dans le PATH, exécution dans un processus fils (fork, execve, waitpid), builtin cd, et messages d'erreur pour les commandes introuvables ou terminées par un signal.",
+    "features": [
+      "Prompt avec le répertoire courant",
+      "Recherche dans le PATH",
+      "fork / execve / waitpid",
+      "Builtin cd",
+      "Gestion des erreurs et des signaux"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "systèmes",
+      "langage C"
+    ],
+    "year": 2025,
+    "repo": "EpitechPGEPromo2029/B-PSU-200-COT-2-1-minishell1-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "minishell2",
+    "title": "Minishell 2",
+    "tagline": "Shell UNIX en C qui ajoute au Minishell 1 l'enchaînement de commandes avec « ; ».",
+    "description": "Suite du Minishell 1 : le shell découpe la ligne sur « ; » pour exécuter plusieurs commandes à la suite, tout en gardant la recherche dans le PATH, l'exécution via fork/execve, le builtin cd et la détection des segfaults.",
+    "features": [
+      "Séparateur de commandes « ; »",
+      "Recherche dans le PATH et exécution via fork/execve",
+      "Builtin cd",
+      "Détection des signaux (segmentation fault)"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "systèmes",
+      "langage C"
+    ],
+    "year": 2025,
+    "repo": "EpitechPGEPromo2029/B-PSU-200-COT-2-1-minishell2-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "epytodo",
+    "title": "EpyTodo",
+    "tagline": "API REST de gestion de tâches en Node.js/Express, avec authentification JWT et base MySQL.",
+    "description": "EpyTodo est une API de todo-list : inscription et connexion (mots de passe hachés avec bcryptjs, jetons JWT), gestion de l'utilisateur courant, et CRUD complet des tâches (titre, description, échéance, statut) rattachées à un utilisateur. Les données sont stockées dans MySQL selon un schéma fourni. Un petit front HTML/CSS/JS est inclus.",
+    "features": [
+      "Routes /register et /login avec JWT",
+      "CRUD des todos et des utilisateurs",
+      "Middleware d'authentification et gestion des 404",
+      "Schéma MySQL avec clé étrangère et suppression en cascade"
+    ],
+    "stack": [
+      "JavaScript",
+      "Node.js",
+      "Express",
+      "MySQL",
+      "JWT",
+      "bcryptjs",
+      "HTML",
+      "CSS"
+    ],
+    "domains": [
+      "web",
+      "API REST"
+    ],
+    "year": 2025,
+    "repo": "EpitechPGEPromo2029/B-WEB-200-COT-2-1-epytodo-olympe.chabi-ague",
+    "team": "groupe"
+  },
+  {
+    "slug": "cuddle",
+    "title": "Cuddle — dataframes en C",
+    "tagline": "Bibliothèque C de dataframes inspirée de pandas : lecture et écriture CSV, typage automatique, head, tail, shape.",
+    "description": "Cuddle est une bibliothèque C qui manipule des données tabulaires comme pandas. Elle lit un fichier CSV avec un séparateur au choix, détecte automatiquement le type de chaque colonne (booléen, entier, entier non signé, flottant, chaîne) et stocke les valeurs dans une structure dataframe. On peut ensuite l'afficher, l'écrire en CSV, en extraire les premières ou dernières lignes et en obtenir les dimensions.",
+    "features": [
+      "df_read_csv et df_write_csv avec séparateur configurable",
+      "Détection automatique du type de chaque colonne",
+      "df_head, df_tail, df_shape, df_info",
+      "Libération mémoire et gestion des erreurs d'allocation"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "data",
+      "langage C"
+    ],
+    "year": 2025,
+    "repo": "EpitechPGEPromo2029/G-AIA-200-COT-2-1-cuddle-david.agbeci",
+    "team": "groupe"
+  },
+  {
+    "slug": "my-world",
+    "title": "my_world",
+    "tagline": "Éditeur de terrain 3D isométrique en C et CSFML, avec zoom et rotation.",
+    "description": "Projet my_world : une carte de hauteurs est projetée en vue isométrique et dessinée avec des vertex arrays CSFML. L'utilisateur peut zoomer avec les touches + et -, faire tourner la carte avec les flèches (rotation calculée en trigonométrie), et naviguer depuis un écran d'accueil texturé.",
+    "features": [
+      "Projection isométrique d'une carte 3D",
+      "Rendu en sfVertexArray",
+      "Zoom au clavier",
+      "Rotation de la carte (cos / sin)",
+      "Écran d'accueil et textures"
+    ],
+    "stack": [
+      "C",
+      "CSFML",
+      "Make"
+    ],
+    "domains": [
+      "graphisme",
+      "langage C"
+    ],
+    "year": 2025,
+    "repo": "EpitechPGEPromo2029/G-ING-200-COT-2-1-myworld-inda.koudedji",
+    "team": "groupe"
+  },
+  {
+    "slug": "pipeto",
+    "title": "Pipeto — sécurisation d'une console de réacteur",
+    "tagline": "Audit et correction des vulnérabilités d'une console C qui simule le pilotage d'un réacteur nucléaire.",
+    "description": "Pipeto Console est une interface en ligne de commande qui simule la gestion d'un réacteur nucléaire. Elle contient volontairement des failles et des fonctions cachées. Le travail consistait à identifier ces vulnérabilités et à les corriger avec des pratiques de développement sécurisé.\n\nLe dépôt contient le code de la console, des tests unitaires et six correctifs (.patch) pour les commandes check_cooling_pressure, configure_cooling_system, log_system_events, monitor_radiation_levels, run_diagnostic et set_reactor_power : validation des entrées, contrôle des débordements d'entiers, gestion de la mémoire et lecture bornée des fichiers.",
+    "features": [
+      "Analyse des vulnérabilités d'une console C",
+      "Six correctifs sous forme de fichiers .patch",
+      "Validation des entrées et contrôle des débordements d'entiers",
+      "Tests unitaires Criterion",
+      "Modèle de rapport de sécurité"
+    ],
+    "stack": [
+      "C",
+      "Make",
+      "Criterion",
+      "Git (patch)"
+    ],
+    "domains": [
+      "cybersécurité",
+      "développement sécurisé"
+    ],
+    "year": 2025,
+    "repo": "EpitechPGEPromo2029/G-SEC-210-COT-2-1-pipeto-huziane.tonawa",
+    "team": "groupe"
+  },
+  {
+    "slug": "phoenix-day01",
+    "title": "Phoenix — Jour 01",
+    "tagline": "Remise à niveau C : affichage de chaînes, de nombres et de combinaisons.",
+    "description": "Premier jour de Phoenix : affichage de l'alphabet, de chaînes, de nombres, de chaînes inversées et de combinaisons de chiffres.",
+    "features": [
+      "show_alphabet, show_string, show_number",
+      "reverse_string",
+      "show_combinations"
+    ],
+    "stack": [
+      "C"
+    ],
+    "domains": [
+      "langage C"
+    ],
+    "year": 2024,
+    "repo": "EpitechPGEPromo2029/B-BOO-101-COT-1-1-phoenixd01-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "phoenix-day02",
+    "title": "Phoenix — Jour 02",
+    "tagline": "Remise à niveau C : fonctions de chaînes, récursivité et tests unitaires.",
+    "description": "Deuxième jour de Phoenix : strcpy, strncmp, strstr et strupcase recodés, factorielle itérative, puissance récursive, test de primalité, et tests unitaires.",
+    "features": [
+      "Fonctions de chaînes recodées",
+      "Factorielle itérative et puissance récursive",
+      "is_prime_number",
+      "Tests unitaires"
+    ],
+    "stack": [
+      "C",
+      "Criterion"
+    ],
+    "domains": [
+      "langage C"
+    ],
+    "year": 2024,
+    "repo": "EpitechPGEPromo2029/B-BOO-101-COT-1-1-phoenixd02-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "phoenix-day03",
+    "title": "Phoenix — Jour 03",
+    "tagline": "Remise à niveau C : bibliothèque statique, Makefile et paramètres de main.",
+    "description": "Troisième jour de Phoenix : création d'une bibliothèque statique (libphoenix.a), affichage et tri des paramètres du programme, conversion de chaîne en nombre, et tests unitaires.",
+    "features": [
+      "Bibliothèque statique libphoenix.a",
+      "show_params et sorted_params",
+      "to_number",
+      "Tests unitaires"
+    ],
+    "stack": [
+      "C",
+      "Make",
+      "Criterion"
+    ],
+    "domains": [
+      "langage C"
+    ],
+    "year": 2024,
+    "repo": "EpitechPGEPromo2029/B-BOO-101-COT-1-1-phoenixd03-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "phoenix-day04",
+    "title": "Phoenix — Jour 04",
+    "tagline": "Remise à niveau C : allocation dynamique et découpage de chaînes.",
+    "description": "Quatrième jour de la remise à niveau Phoenix : duplication et concaténation de chaînes avec malloc, découpage d'une chaîne en tableau, et bibliothèque personnelle compilée avec un Makefile.",
+    "features": [
+      "duplicate_string et concat_strings",
+      "split_string",
+      "Bibliothèque libphoenix et Makefile"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "langage C"
+    ],
+    "year": 2024,
+    "repo": "EpitechPGEPromo2029/B-BOO-101-COT-1-1-phoenixd04-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "c-workshop-lib",
+    "title": "Workshop — libmy",
+    "tagline": "Bibliothèque statique libmy.a regroupant les fonctions recodées pendant la piscine C.",
+    "description": "Assemblage des fonctions de la piscine en une bibliothèque statique : affichage, manipulation et tests de chaînes, tri de tableau d'entiers, affichage mémoire, avec un script de construction.",
+    "features": [
+      "Plus de 25 fonctions recodées (my_strcpy, my_strstr, my_strcapitalize, my_showmem…)",
+      "Bibliothèque statique libmy.a",
+      "Script de construction"
+    ],
+    "stack": [
+      "C",
+      "Shell"
+    ],
+    "domains": [
+      "langage C"
+    ],
+    "year": 2024,
+    "repo": "EpitechPGEPromo2029/B-CPE-100-COT-1-1-Cworkshoplib-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "c-pool-day01",
+    "title": "Piscine C — Jour 01",
+    "tagline": "Shell : premières commandes Unix (find, ls) et fichiers de rendu imposés.",
+    "description": "Rendu de la piscine C d'Epitech (jour 01). Shell : premières commandes Unix (find, ls) et fichiers de rendu imposés.",
+    "features": [
+      "Commande find pour supprimer des fichiers (mr_clean)",
+      "Affichage ls -m -p (midLS)",
+      "Arborescence de rendu imposée"
+    ],
+    "stack": [
+      "Shell",
+      "Bash"
+    ],
+    "domains": [
+      "shell",
+      "Unix"
+    ],
+    "year": 2024,
+    "repo": "EpitechPGEPromo2029/B-CPE-100-COT-1-1-cpoolday01-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "c-pool-day02",
+    "title": "Piscine C — Jour 02",
+    "tagline": "Shell : script de comptage dans un fichier CSV avec grep et wc.",
+    "description": "Rendu de la piscine C d'Epitech (jour 02). Shell : script de comptage dans un fichier CSV avec grep et wc.",
+    "features": [
+      "Script how_many_are_we.sh",
+      "grep insensible à la casse",
+      "wc -l"
+    ],
+    "stack": [
+      "Shell",
+      "Bash"
+    ],
+    "domains": [
+      "shell",
+      "Unix"
+    ],
+    "year": 2024,
+    "repo": "EpitechPGEPromo2029/B-CPE-100-COT-1-1-cpoolday02-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "c-pool-day03",
+    "title": "Piscine C — Jour 03",
+    "tagline": "C : affichage de caractères et de nombres (my_putchar, my_put_nbr, combinaisons).",
+    "description": "Rendu de la piscine C d'Epitech (jour 03). C : affichage de caractères et de nombres (my_putchar, my_put_nbr, combinaisons).",
+    "features": [
+      "my_print_alpha / my_print_revalpha / my_print_digits",
+      "my_isneg et my_put_nbr",
+      "my_print_comb et my_print_comb2"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "langage C"
+    ],
+    "year": 2024,
+    "repo": "EpitechPGEPromo2029/B-CPE-100-COT-1-1-cpoolday03-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "c-pool-day04",
+    "title": "Piscine C — Jour 04",
+    "tagline": "C : pointeurs et chaînes (my_swap, my_strlen, my_putstr, my_evil_str).",
+    "description": "Rendu de la piscine C d'Epitech (jour 04). C : pointeurs et chaînes (my_swap, my_strlen, my_putstr, my_evil_str).",
+    "features": [
+      "my_swap",
+      "my_strlen et my_putstr",
+      "my_evil_str (inversion de chaîne)"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "langage C"
+    ],
+    "year": 2024,
+    "repo": "EpitechPGEPromo2029/B-CPE-100-COT-1-1-cpoolday04-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "c-pool-day05",
+    "title": "Piscine C — Jour 05",
+    "tagline": "C : récursivité et mathématiques (factorielle, puissance, racine carrée, nombres premiers).",
+    "description": "Rendu de la piscine C d'Epitech (jour 05). C : récursivité et mathématiques (factorielle, puissance, racine carrée, nombres premiers).",
+    "features": [
+      "Factorielle et puissance, itératives et récursives",
+      "Racine carrée entière",
+      "my_is_prime et my_find_prime_sup"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "langage C"
+    ],
+    "year": 2024,
+    "repo": "EpitechPGEPromo2029/B-CPE-100-COT-1-1-cpoolday05-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "c-pool-day06",
+    "title": "Piscine C — Jour 06",
+    "tagline": "C : copie et inversion de chaînes (my_strcpy, my_strncpy, my_revstr).",
+    "description": "Rendu de la piscine C d'Epitech (jour 06). C : copie et inversion de chaînes (my_strcpy, my_strncpy, my_revstr).",
+    "features": [
+      "my_strcpy",
+      "my_strncpy",
+      "my_revstr"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "langage C"
+    ],
+    "year": 2024,
+    "repo": "EpitechPGEPromo2029/B-CPE-100-COT-1-1-cpoolday06-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "c-pool-day07",
+    "title": "Piscine C — Jour 07",
+    "tagline": "C : première bibliothèque libmy et concaténation de chaînes.",
+    "description": "Rendu de la piscine C d'Epitech (jour 07). C : première bibliothèque libmy et concaténation de chaînes.",
+    "features": [
+      "my_strcat et my_strncat",
+      "Bibliothèque lib/my",
+      "Script de construction"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "langage C"
+    ],
+    "year": 2024,
+    "repo": "EpitechPGEPromo2029/B-CPE-100-COT-1-1-cpoolday07-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "c-pool-day08",
+    "title": "Piscine C — Jour 08",
+    "tagline": "C : allocation dynamique (my_strdup) et enrichissement de libmy.",
+    "description": "Rendu de la piscine C d'Epitech (jour 08). C : allocation dynamique (my_strdup) et enrichissement de libmy.",
+    "features": [
+      "my_strdup avec malloc",
+      "libmy complétée",
+      "En-tête my.h"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "langage C"
+    ],
+    "year": 2024,
+    "repo": "EpitechPGEPromo2029/B-CPE-100-COT-1-1-cpoolday08-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "c-pool-day09",
+    "title": "Piscine C — Jour 09",
+    "tagline": "C : macros, en-têtes et conversion des paramètres en tableau.",
+    "description": "Rendu de la piscine C d'Epitech (jour 09). C : macros, en-têtes et conversion des paramètres en tableau.",
+    "features": [
+      "my_params_to_array",
+      "Macro ABS (my_macro_abs.h)",
+      "Bibliothèque libmy.a"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "langage C"
+    ],
+    "year": 2024,
+    "repo": "EpitechPGEPromo2029/B-CPE-100-COT-1-1-cpoolday09-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "c-pool-day10",
+    "title": "Piscine C — Jour 10",
+    "tagline": "C : bibliothèque libmy, en-têtes et macro ABS (le fichier do_op rendu est vide).",
+    "description": "Rendu de la piscine C d'Epitech (jour 10). C : bibliothèque libmy, en-têtes et macro ABS (le fichier do_op rendu est vide).",
+    "features": [
+      "Bibliothèque lib/my",
+      "En-têtes my.h et my_macro_abs.h",
+      "Fichier do_op vide (ébauche)"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "langage C"
+    ],
+    "year": 2024,
+    "repo": "EpitechPGEPromo2029/B-CPE-100-COT-1-1-cpoolday10-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "c-pool-day12",
+    "title": "Piscine C — Jour 12",
+    "tagline": "C : réimplémentation de cat avec open/read et un Makefile.",
+    "description": "Rendu de la piscine C d'Epitech (jour 12). C : réimplémentation de cat avec open/read et un Makefile.",
+    "features": [
+      "Recodage de cat",
+      "open / read / write",
+      "Makefile"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "langage C"
+    ],
+    "year": 2024,
+    "repo": "EpitechPGEPromo2029/B-CPE-100-COT-1-1-cpoolday12-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "c-pool-rush1",
+    "title": "Piscine C — Rush 1",
+    "tagline": "Rush de piscine : dessiner des rectangles en caractères selon un motif.",
+    "description": "Programme C qui dessine un rectangle de dimensions données avec des coins « o », des bords « - » et « | », caractère par caractère avec my_putchar.",
+    "features": [
+      "Tracé des lignes horizontales",
+      "Tracé des colonnes",
+      "Dimensions paramétrables"
+    ],
+    "stack": [
+      "C"
+    ],
+    "domains": [
+      "langage C"
+    ],
+    "year": 2024,
+    "repo": "EpitechPGEPromo2029/B-CPE-100-COT-1-1-rush1-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "c-pool-rush2",
+    "title": "Piscine C — Rush 2",
+    "tagline": "Rush de piscine : compter les occurrences d'une lettre dans une chaîne, sans tenir compte de la casse.",
+    "description": "Programme C qui compte les occurrences d'une lettre dans une chaîne, majuscules et minuscules confondues, et affiche le résultat au format lettre:nombre, avec la bibliothèque libmy.",
+    "features": [
+      "Comptage sans tenir compte de la casse",
+      "Affichage lettre:nombre",
+      "Utilisation de libmy"
+    ],
+    "stack": [
+      "C"
+    ],
+    "domains": [
+      "langage C"
+    ],
+    "year": 2024,
+    "repo": "EpitechPGEPromo2029/B-CPE-100-COT-1-1-rush2-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "bootstrap-mini-printf",
+    "title": "Bootstrap mini_printf",
+    "tagline": "Exercices préparatoires aux fonctions variadiques en C.",
+    "description": "Exercices de découverte de stdarg : somme de nombres, somme de longueurs de chaînes et affichage d'arguments variadiques.",
+    "features": [
+      "sum_numbers",
+      "sum_strings_length",
+      "disp_stdarg"
+    ],
+    "stack": [
+      "C"
+    ],
+    "domains": [
+      "langage C"
+    ],
+    "year": 2024,
+    "repo": "EpitechPGEPromo2029/B-CPE-101-COT-1-1-bsminiprintf-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "final-stumper",
+    "title": "Final Stumper — reconnaissance de rush",
+    "tagline": "Programme C qui identifie quel motif de rush a généré une grille donnée.",
+    "description": "Le programme lit une grille sur l'entrée standard et détermine lequel des motifs de la Rush 1 (rush1-1 à rush1-5) l'a produite, avec ses dimensions.",
+    "features": [
+      "Lecture de la grille sur l'entrée standard",
+      "Identification du motif de rush",
+      "Affichage des dimensions"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "langage C",
+      "algorithmique"
+    ],
+    "year": 2024,
+    "repo": "EpitechPGEPromo2029/B-CPE-101-COT-1-1-finalstumper-jean-victor.brun",
+    "team": "groupe"
+  },
+  {
+    "slug": "mini-printf",
+    "title": "mini_printf",
+    "tagline": "Version minimale de printf en C : %d, %i, %c, %s et %%.",
+    "description": "Premier recodage de printf en un seul fichier, avec les fonctions variadiques (stdarg) et les conversions %d, %i, %c, %s et %%.",
+    "features": [
+      "Fonctions variadiques (stdarg)",
+      "Conversions %d %i %c %s %%",
+      "Écriture bas niveau"
+    ],
+    "stack": [
+      "C"
+    ],
+    "domains": [
+      "langage C"
+    ],
+    "year": 2024,
+    "repo": "EpitechPGEPromo2029/B-CPE-101-COT-1-1-miniprintf-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "my-printf",
+    "title": "my_printf",
+    "tagline": "Réimplémentation de printf en C : conversions, flags et notations scientifique, hexadécimale, octale et binaire.",
+    "description": "Recodage de printf avec stdarg. Le projet gère les conversions %d, %i, %u, %c, %s, %p, %x, %X, %o, %b, %f, %F, %e, %E et %%, ainsi que les flags « + », « - », « # » et espace, chaque conversion étant dans son propre fichier.",
+    "features": [
+      "Conversions entières, flottantes et caractères",
+      "Notation scientifique (%e, %E)",
+      "Bases 2, 8 et 16, et pointeurs",
+      "Flags + - # et espace"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "langage C"
+    ],
+    "year": 2024,
+    "repo": "EpitechPGEPromo2029/B-CPE-101-COT-1-1-myprintf-david.agbeci",
+    "team": "groupe"
+  },
+  {
+    "slug": "organized",
+    "title": "Organized",
+    "tagline": "Gestionnaire d'inventaire en C sur liste chaînée, piloté par un shell fourni.",
+    "description": "Programme C branché sur la bibliothèque libshell fournie : il ajoute (add), supprime (del) et affiche (disp) des éléments typés et identifiés, stockés dans une liste chaînée. La commande sort n'est pas implémentée dans le code rendu.",
+    "features": [
+      "Commande add : création d'éléments typés",
+      "Commande del : suppression par identifiant",
+      "Commande disp : affichage",
+      "Liste chaînée et allocation dynamique"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "langage C",
+      "structures de données"
+    ],
+    "year": 2024,
+    "repo": "EpitechPGEPromo2029/B-CPE-110-COT-1-1-organized-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "setting-up",
+    "title": "Setting Up",
+    "tagline": "Chargement, génération et validation de cartes de caractères en C.",
+    "description": "Programme C qui charge une carte depuis un fichier ou la génère à partir d'une taille et d'un motif, puis vérifie qu'elle est carrée et ne contient que les caractères autorisés (« . » et « o »). La recherche du plus grand carré demandée par le sujet n'apparaît pas dans le code rendu.",
+    "features": [
+      "Lecture de carte depuis un fichier",
+      "Génération à partir d'une taille et d'un motif",
+      "Validation des dimensions et des caractères",
+      "Utilitaires faits maison (my_str_to_word_array, my_atoi, mini_printf)"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "langage C",
+      "algorithmique"
+    ],
+    "year": 2024,
+    "repo": "EpitechPGEPromo2029/B-CPE-110-COT-1-1-settingup-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "101pong",
+    "title": "101pong — trajectoire d'une balle",
+    "tagline": "Calcul du vecteur vitesse, de la position future et de l'angle d'incidence d'une balle en 3D.",
+    "description": "Programme C qui, à partir de deux positions successives d'une balle, calcule son vecteur vitesse, sa position après n unités de temps et, si elle atteint la raquette, l'angle d'incidence.",
+    "features": [
+      "Vecteur vitesse en 3D",
+      "Position après décalage temporel",
+      "Angle d'incidence",
+      "Gestion des erreurs d'arguments"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "mathématiques",
+      "langage C"
+    ],
+    "year": 2024,
+    "repo": "EpitechPGEPromo2029/B-MAT-100-COT-1-1-101pong-david.agbeci",
+    "team": "groupe"
+  },
+  {
+    "slug": "102architect",
+    "title": "102architect — transformations géométriques",
+    "tagline": "Translations, homothéties, rotations et symétries de points du plan, combinées par matrices homogènes.",
+    "description": "Programme C qui applique à un point une suite de transformations (translation, mise à l'échelle, rotation, réflexion) représentées par des matrices 3×3 en coordonnées homogènes, puis affiche la matrice résultante et le point transformé.",
+    "features": [
+      "Translation (-t), homothétie (-z), rotation (-r), réflexion (-s)",
+      "Matrices homogènes 3×3",
+      "Composition de plusieurs transformations",
+      "Affichage de la matrice finale"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "mathématiques",
+      "langage C"
+    ],
+    "year": 2024,
+    "repo": "EpitechPGEPromo2029/B-MAT-100-COT-1-1-102architect-david.agbeci",
+    "team": "groupe"
+  },
+  {
+    "slug": "103cipher",
+    "title": "103cipher — chiffrement par matrices",
+    "tagline": "Chiffrement et déchiffrement de messages par produit matriciel (chiffre de Hill).",
+    "description": "Programme C qui transforme la clé en matrice carrée et le message en matrice de codes ASCII, puis chiffre ou déchiffre selon le drapeau passé en argument.",
+    "features": [
+      "Construction de la matrice clé",
+      "Découpage du message en matrice",
+      "Produit matriciel",
+      "Affichage de la matrice clé"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "mathématiques",
+      "cryptographie"
+    ],
+    "year": 2024,
+    "repo": "EpitechPGEPromo2029/B-MAT-100-COT-1-1-103cipher-abayomi.adedjouma",
+    "team": "groupe"
+  },
+  {
+    "slug": "104neutrinos",
+    "title": "104neutrinos — statistiques incrémentales",
+    "tagline": "Mise à jour en continu de statistiques (moyennes, écart type) à chaque nouvelle valeur saisie.",
+    "description": "Programme C qui part de statistiques existantes (nombre de valeurs, moyenne arithmétique, moyenne harmonique, écart type) et les met à jour à chaque valeur saisie. Il affiche aussi la moyenne quadratique.",
+    "features": [
+      "Saisie interactive des valeurs",
+      "Mise à jour de la moyenne arithmétique et harmonique",
+      "Écart type et moyenne quadratique",
+      "Gestion des erreurs"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "mathématiques",
+      "langage C"
+    ],
+    "year": 2024,
+    "repo": "EpitechPGEPromo2029/B-MAT-100-COT-1-1-104neutrinos-idvaresse.hounye",
+    "team": "groupe"
+  },
+  {
+    "slug": "my-hunter",
+    "title": "my_hunter",
+    "tagline": "Début d'un jeu de tir en CSFML : fenêtre, fond et gestion des clics souris.",
+    "description": "Base du jeu my_hunter en C avec CSFML : ouverture d'une fenêtre, affichage d'un fond et d'une spritesheet, boucle d'événements avec gestion de la fermeture et des clics de souris.",
+    "features": [
+      "Fenêtre CSFML",
+      "Textures et sprites",
+      "Gestion des clics souris"
+    ],
+    "stack": [
+      "C",
+      "CSFML",
+      "Make"
+    ],
+    "domains": [
+      "jeu vidéo",
+      "graphisme",
+      "langage C"
+    ],
+    "year": 2024,
+    "repo": "EpitechPGEPromo2029/B-MUL-100-COT-1-1-myhunter-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "my-radar",
+    "title": "my_radar",
+    "tagline": "Début d'un simulateur de trafic aérien en CSFML : carte et avion affichés dans une fenêtre.",
+    "description": "Ébauche du projet my_radar : le programme ouvre une fenêtre 1920×1080, affiche une carte du monde et le sprite d'un avion, et contient des fonctions de lecture et de découpage du fichier de script. La simulation des trajectoires n'est pas présente dans le code rendu.",
+    "features": [
+      "Fenêtre CSFML et boucle d'événements",
+      "Affichage de sprites (carte, avion)",
+      "Lecture et découpage d'un fichier de script"
+    ],
+    "stack": [
+      "C",
+      "CSFML",
+      "Make"
+    ],
+    "domains": [
+      "graphisme",
+      "langage C"
+    ],
+    "year": 2024,
+    "repo": "EpitechPGEPromo2029/B-MUL-100-COT-1-1-myradar-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "email-professionnel",
+    "title": "Email professionnel",
+    "tagline": "Premier email professionnel : envoi d'un compte rendu de réunion.",
+    "description": "Email d'envoi du compte rendu d'une réunion sur la configuration et l'optimisation d'une machine de trading, avec destinataire, copie, objet et pièce jointe.",
+    "features": [
+      "Structure d'un email professionnel",
+      "Usage de la copie et de la pièce jointe",
+      "Formule de politesse et signature"
+    ],
+    "stack": [
+      "PDF"
+    ],
+    "domains": [
+      "communication"
+    ],
+    "year": 2024,
+    "repo": "EpitechPGEPromo2029/B-PRO-100-COT-1-1-proemail-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "my-ls",
+    "title": "my_ls",
+    "tagline": "Réimplémentation de ls en C, avec l'option -a et les chemins en argument.",
+    "description": "Programme C qui liste le contenu d'un ou plusieurs répertoires avec opendir/readdir, avec l'option -a pour les fichiers cachés. L'affichage passe par un mini_printf fait maison.",
+    "features": [
+      "Listage de répertoires (opendir / readdir)",
+      "Option -a",
+      "Plusieurs chemins en argument",
+      "mini_printf fait maison"
+    ],
+    "stack": [
+      "C",
+      "Make"
+    ],
+    "domains": [
+      "systèmes",
+      "langage C"
+    ],
+    "year": 2024,
+    "repo": "EpitechPGEPromo2029/B-PSU-100-COT-1-1-myls-david.agbeci",
+    "team": "solo"
+  },
+  {
+    "slug": "my-top",
+    "title": "my_top",
+    "tagline": "Réimplémentation partielle de top en C et ncurses : uptime, utilisateurs et charge système.",
+    "description": "Programme C qui affiche en ncurses l'en-tête de top : heure, uptime (lu dans /proc/uptime), nombre d'utilisateurs connectés (lu dans /var/run/utmp) et charge moyenne (lue dans /proc/loadavg).",
+    "features": [
+      "Uptime lu dans /proc/uptime",
+      "Utilisateurs connectés lus dans /var/run/utmp",
+      "Load average lu dans /proc/loadavg",
+      "Affichage ncurses"
+    ],
+    "stack": [
+      "C",
+      "ncurses",
+      "Linux /proc",
+      "Make"
+    ],
+    "domains": [
+      "systèmes",
+      "langage C"
+    ],
+    "year": 2024,
+    "repo": "EpitechPGEPromo2029/B-PSU-100-COT-1-1-mytop-david.agbeci",
+    "team": "solo"
+  }
+]
