@@ -89,6 +89,30 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    slug: "agoojiye-hmi",
+    images: ["/images/projects/agoojiye-v2-1.webp", "/images/projects/agoojiye-v2-2.webp"],
+    title: "AGOOJIYE HMI",
+    tagline:
+      "Interface embarquée complète d'une navette électrique : conduite, navigation 3D hors ligne et assistant vocal 100 % à bord.",
+    description: [
+      "L'interface homme-machine de la navette électrique AGOOJIYE, en Qt 6 / QML : tableau de bord, véhicule, conduite, aides à la conduite, entretien, média, téléphone et paramètres, soit 40 panneaux. Tout est dessiné en Canvas 2D et au QPainter, sans GPU, pour un rendu identique sur la cible embarquée. La navigation fonctionne hors ligne dans la zone industrielle de Glo-Djigbé (GDIZ) à partir des données OpenStreetMap, avec une vue 3D en perspective où le vrai modèle de la navette suit son cap.",
+      "On parle à la navette (« Salut Agoojiye ») : la reconnaissance vocale (whisper.cpp) et un petit modèle de langage (llama.cpp, Qwen 2.5) tournent entièrement sur la machine. Le modèle propose, une table de commandes décide : ce qui ne se commande jamais à la voix (conduite, frein, haute tension) n'y figure pas. Le projet est l'aboutissement d'une première version réalisée pour un challenge frontend : le tableau de bord d'une navette 8 places sur Raspberry Pi 4.",
+    ],
+    features: [
+      "40 panneaux : tableau de bord, véhicule, conduite, ADAS, entretien, média, téléphone, paramètres",
+      "Navigation hors ligne dans la GDIZ (OpenStreetMap) : guidage, bascule 2D / 3D, bâtiments en volume",
+      "Assistant vocal local (whisper.cpp + llama.cpp) : réveil par le nom, réponses à voix haute, alertes spontanées",
+      "Sécurité : le modèle propose, la table décide ; commandes critiques absentes, autorisation revérifiée avant d'agir",
+      "Recette automatique sans écran : 40 panneaux capturés, simulation physique, pannes injectées, intégration continue",
+    ],
+    stack: ["Qt 6", "QML", "C++", "CMake", "Qt Multimedia", "whisper.cpp", "llama.cpp", "OpenStreetMap"],
+    domains: ["Embarqué", "Mobilité", "IA"],
+    category: "personnel",
+    year: 2026,
+    repo: "https://github.com/AGBECIDavid/maquette/tree/feat/carte-3d/agoojiye-hmi",
+    featured: true,
+  },
+  {
     slug: "forex-masterclass",
     images: ["/images/projects/forex-masterclass-1.webp"],
     title: "Forex Masterclass Platform",
@@ -226,7 +250,6 @@ export const projects: Project[] = [
     domains: ["Jeu", "Web", "3D"],
     category: "personnel",
     year: 2026,
-    featured: true,
   },
   {
     slug: "immofamille",
@@ -323,49 +346,6 @@ export const projects: Project[] = [
     category: "personnel",
     year: 2026,
     repo: "https://github.com/AGBECIDavid/maquette/tree/main/epitech-tracker",
-  },
-  {
-    slug: "agoojiye-hmi",
-    images: ["/images/projects/agoojiye-hmi-1.webp", "/images/projects/agoojiye-hmi-2.webp"],
-    title: "AGOOJIYE HMI",
-    tagline:
-      "Interface embarquée de la navette électrique AGOOJIYE, en Qt 6 / QML, sans GPU.",
-    description: [
-      "L'interface homme-machine de la navette électrique AGOOJIYE. Tout est dessiné en Canvas 2D et en dégradés, sans dépendance à un GPU, pour que le rendu soit identique sur une cible embarquée en rendu logiciel.",
-      "Le projet part de maquettes réalisées en HTML, puis les implémente en QML. Il est livré avec une documentation complète (architecture, exécution, cible matérielle) et un guide pour brancher le vrai véhicule.",
-    ],
-    features: [
-      "Rendu 100 % logiciel (Canvas 2D), adapté à l'embarqué",
-      "Script de lancement qui configure, construit et exécute",
-      "Documentation technique et guide d'intégration backend véhicule",
-    ],
-    stack: ["Qt 6", "QML", "C++", "CMake"],
-    domains: ["Embarqué", "Mobilité", "UI"],
-    category: "personnel",
-    year: 2026,
-    repo: "https://github.com/AGBECIDavid/maquette/tree/main/agoojiye-hmi",
-  },
-  {
-    slug: "navette-dashboard",
-    images: ["/images/projects/navette-dashboard-1.webp"],
-    title: "Navette Dashboard",
-    tagline:
-      "Tableau de bord de conduite pour une navette électrique 8 places, sur Raspberry Pi 4.",
-    description: [
-      "Interface de conduite pour une navette électrique 8 places, destinée à un Raspberry Pi 4 équipé d'un écran 10 pouces en 1280×800. Le périmètre est le frontend seul : vitesse, accélération, inertie et décélération en roue libre sont simulées.",
-      "Les choix techniques sont justifiés jusque dans le détail, par exemple les chiffres tabulaires pour que l'affichage de la vitesse ne saute pas latéralement à chaque rafraîchissement.",
-    ],
-    features: [
-      "Compteur de vitesse animé avec inertie réaliste",
-      "Optimisé pour écran 10\" 1280×800 sur Raspberry Pi 4",
-      "Conventions de code et règles de contribution documentées",
-      "Vidéo de démonstration",
-    ],
-    stack: ["Qt 6", "QML", "C++", "CMake", "Ninja", "Raspberry Pi"],
-    domains: ["Embarqué", "Mobilité", "UI"],
-    category: "personnel",
-    year: 2026,
-    repo: "https://github.com/AGBECIDavid/challange_frontend",
   },
   {
     slug: "darkroom",

@@ -176,29 +176,17 @@ export const projectsEn: Record<string, ProjectText> = {
     ],
   },
   "agoojiye-hmi": {
-    tagline: "Embedded interface for the AGOOJIYE electric shuttle, in Qt 6 / QML, with no GPU.",
+    tagline: "Complete embedded interface for an electric shuttle: driving, offline 3D navigation and a fully on-board voice assistant.",
     description: [
-      "The human-machine interface of the AGOOJIYE electric shuttle. Everything is drawn with Canvas 2D and gradients, with no GPU dependency, so the rendering stays identical on an embedded target with software rendering.",
-      "The project starts from HTML mock-ups and implements them in QML. It ships with full documentation (architecture, running it, target hardware) and a guide to connect the real vehicle.",
+      "The human-machine interface of the AGOOJIYE electric shuttle, in Qt 6 / QML: dashboard, vehicle, driving, driver assistance, maintenance, media, phone and settings, 40 panels in all. Everything is drawn with Canvas 2D and QPainter, with no GPU, so the rendering is identical on the embedded target. Navigation works offline in the Glo-Djigbé industrial zone (GDIZ) from OpenStreetMap data, with a perspective 3D view where the real shuttle model follows its heading.",
+      "You talk to the shuttle (“Salut Agoojiye”): speech recognition (whisper.cpp) and a small language model (llama.cpp, Qwen 2.5) run entirely on the machine. The model proposes, a command table decides: anything that must never be voice-controlled (driving, brakes, high voltage) is simply not in it. The project grew out of a first version built for a frontend challenge: the dashboard of an 8-seat shuttle on a Raspberry Pi 4.",
     ],
     features: [
-      "100% software rendering (Canvas 2D), suited to embedded hardware",
-      "Launch script that configures, builds and runs",
-      "Technical documentation and vehicle backend integration guide",
-    ],
-  },
-  "navette-dashboard": {
-    title: "Shuttle Dashboard",
-    tagline: "Driver dashboard for an 8-seat electric shuttle, on a Raspberry Pi 4.",
-    description: [
-      "Driver interface for an 8-seat electric shuttle, built for a Raspberry Pi 4 with a 10-inch 1280×800 screen. The scope is the frontend only: speed, acceleration, inertia and coasting deceleration are simulated.",
-      "Technical choices are justified down to the details, such as tabular figures so the speed readout does not jump sideways on every refresh.",
-    ],
-    features: [
-      "Animated speedometer with realistic inertia",
-      "Optimised for a 10\" 1280×800 screen on a Raspberry Pi 4",
-      "Documented coding conventions and contribution rules",
-      "Demo video",
+      "40 panels: dashboard, vehicle, driving, ADAS, maintenance, media, phone, settings",
+      "Offline navigation in the GDIZ (OpenStreetMap): turn-by-turn guidance, 2D / 3D switch, extruded buildings",
+      "Local voice assistant (whisper.cpp + llama.cpp): wake word, spoken answers, unprompted alerts",
+      "Safety: the model proposes, the table decides; critical commands absent, permission re-checked before acting",
+      "Headless automated test run: 40 panels captured, physics simulation, injected faults, continuous integration",
     ],
   },
   darkroom: {
