@@ -82,3 +82,70 @@ body {
   margin-inline: auto;
   padding-inline: clamp(1rem, 4vw, 4.5rem);
 }
+
+/* ————————————————————————— Animations —————————————————————————
+   Courtes, jouées une seule fois (sauf le reflet et l'étoile, très lents),
+   et entièrement désactivées si l'appareil demande de réduire les animations. */
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes photo-in {
+  from { opacity: 0; transform: translateY(28px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes arc-in {
+  from { opacity: 0; transform: scale(0.9) rotate(-10deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.45; transform: scale(0.85) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.1) rotate(20deg); }
+}
+@keyframes caret {
+  50% { opacity: 0; }
+}
+@keyframes sheen {
+  0% { background-position: 160% 0, 0 0; }
+  22%, 100% { background-position: -60% 0, 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Entrée du hero au chargement (--d = délai de chaque élément) */
+  .intro { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) both; }
+  .intro-photo { animation: photo-in 1s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) both; }
+  .intro-arc { animation: arc-in 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) both; }
+  .twinkle { animation: twinkle 5s ease-in-out infinite; }
+
+  /* Apparition au scroll : cachés seulement si le JavaScript tourne (classe .js posée dans <head>) */
+  .js [data-reveal]:not([data-shown]) { opacity: 0; transform: translateY(18px); }
+  [data-reveal] {
+    transition:
+      opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms),
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms);
+  }
+
+  /* Reflet qui passe de temps en temps sur les titres argentés */
+  .metal-sheen {
+    background-image:
+      linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.95) 50%, transparent 58%),
+      linear-gradient(180deg, #ffffff 0%, #d9dbe1 38%, #8d909b 72%, #c8cad1 100%);
+    background-size: 250% 100%, 100% 100%;
+    background-repeat: no-repeat;
+    animation: sheen 8s ease-in-out 2.5s infinite;
+  }
+}
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: -0.15em;
+  background: currentColor;
+  animation: caret 1s steps(1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .caret { animation: none; }
+}

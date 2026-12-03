@@ -24,6 +24,8 @@ const fr = {
     headline: ["Développeur", "Full-Stack"],
     intro:
       "Je conçois et développe des applications web, des outils d'IA, des plateformes de trading algorithmique et des interfaces embarquées, avec un vrai goût pour la sécurité, de l'idée jusqu'à la mise en ligne.",
+    typingLabel: "Ce que je fais :",
+    typing: ["Applications web", "Agents IA", "Cybersécurité", "Trading algorithmique", "Interfaces embarquées"],
     cta: "Voir mes projets",
     github: "Mon GitHub",
     availabilityLabel: "Ouvert aux",
@@ -123,6 +125,8 @@ const en: Dictionary = {
     headline: ["Full-Stack", "Developer"],
     intro:
       "I design and build web apps, AI tools, algorithmic trading platforms and embedded interfaces, with a real taste for security, from the first idea to production.",
+    typingLabel: "What I do:",
+    typing: ["Web applications", "AI agents", "Cybersecurity", "Algorithmic trading", "Embedded interfaces"],
     cta: "View my work",
     github: "My GitHub",
     availabilityLabel: "Open to",

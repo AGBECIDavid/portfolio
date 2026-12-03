@@ -8,6 +8,11 @@ import { href, isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Icon, type IconName } from "@/components/Icon";
+import { Typewriter } from "@/components/Typewriter";
+import { CountUp } from "@/components/CountUp";
+
+// Délai d'animation d'un élément (en ms), lu par les classes .intro et data-reveal.
+const delay = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
 function techCounts(projects: Project[]) {
   const counts = new Map<string, number>();
@@ -52,16 +57,22 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       <section className="relative overflow-hidden">
         <div className="wrap relative grid items-center gap-8 pt-10 md:grid-cols-12 md:gap-0 lg:min-h-[calc(100svh-5rem)] lg:pt-0">
           <div className="relative z-10 md:col-span-7 md:py-12 lg:col-span-8 lg:py-16 xl:col-span-7">
-            <p className="eyebrow">{d.hero.eyebrow}</p>
-            <h1 className="metal mt-5 font-display uppercase leading-[0.9] tracking-tight text-[min(17vw,6.5rem)] sm:text-[min(12vw,8rem)] md:text-[9vw] lg:text-[min(9.4vw,12rem)]">
-              {d.hero.headline.map((line) => (
-                <span key={line} className="block">
+            <p className="eyebrow intro">{d.hero.eyebrow}</p>
+            <h1 className="metal metal-sheen mt-5 font-display uppercase leading-[0.9] tracking-tight text-[min(17vw,6.5rem)] sm:text-[min(12vw,8rem)] md:text-[9vw] lg:text-[min(9.4vw,12rem)]">
+              {d.hero.headline.map((line, i) => (
+                <span key={line} className="intro block" style={delay(90 + i * 110)}>
                   {line}
                 </span>
               ))}
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">{d.hero.intro}</p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <p className="intro mt-5 flex min-h-[1.6em] items-center gap-2 text-lg font-light text-fg sm:text-2xl" style={delay(330)}>
+              <Icon name="arrowRight" className="h-5 w-5 shrink-0 text-dim" />
+              <Typewriter words={d.hero.typing} srLabel={d.hero.typingLabel} />
+            </p>
+            <p className="intro mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg" style={delay(420)}>
+              {d.hero.intro}
+            </p>
+            <div className="intro mt-8 flex flex-wrap items-center gap-x-8 gap-y-4" style={delay(510)}>
               <Link
                 href={href(lang, "/projets")}
                 className="btn-silver flex items-center gap-2.5 rounded-md px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em]"
@@ -85,15 +96,17 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                 <Icon name="whatsapp" className="h-4 w-4" /> WhatsApp
               </a>
             </div>
-            <p className="mt-8 flex flex-wrap items-center gap-2 text-sm text-dim lg:hidden">
+            <p className="intro mt-8 flex flex-wrap items-center gap-2 text-sm text-dim 2xl:hidden" style={delay(580)}>
               <Icon name="pin" className="h-4 w-4" /> {d.hero.location} · {d.hero.availabilityLabel} {d.hero.availabilityValue.toLowerCase()}
             </p>
           </div>
 
           {/* Photo */}
-          <div className="relative mx-auto h-[min(115vw,34rem)] w-full max-w-md self-end sm:h-[38rem] md:col-span-5 md:h-[36rem] md:max-w-none lg:absolute lg:bottom-0 lg:right-[clamp(1rem,7vw,9rem)] lg:mx-0 lg:h-[94%] lg:w-[min(40vw,44rem)] lg:max-w-none">
-            <div className="absolute left-1/2 top-[6%] hidden aspect-square w-[118%] -translate-x-[38%] rounded-full border border-white/15 lg:block" />
-            <Icon name="sparkle" className="absolute right-0 top-[38%] hidden h-6 w-6 text-white/80 lg:block" strokeWidth={1.2} />
+          <div style={delay(200)} className="intro-photo relative mx-auto h-[min(115vw,34rem)] w-full max-w-md self-end sm:h-[38rem] md:col-span-5 md:h-[36rem] md:max-w-none lg:absolute lg:bottom-0 lg:right-[clamp(1rem,7vw,9rem)] lg:mx-0 lg:h-[94%] lg:w-[min(40vw,44rem)] lg:max-w-none">
+            <div style={delay(550)} className="intro-arc absolute left-1/2 top-[6%] hidden aspect-square w-[118%] -translate-x-[38%] rounded-full border border-white/15 lg:block" />
+            <span className="absolute right-0 top-[38%] hidden lg:block">
+              <Icon name="sparkle" className="twinkle h-6 w-6 text-white/80" strokeWidth={1.2} />
+            </span>
             <Image
               src={profile.photo}
               alt={profile.name}
@@ -104,9 +117,9 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             />
           </div>
 
-          <div className="absolute bottom-28 right-[clamp(1rem,4vw,4.5rem)] z-10 hidden text-right lg:block">
+          <div style={delay(750)} className="intro absolute bottom-28 right-[clamp(1rem,4vw,4.5rem)] z-10 hidden text-right 2xl:block">
             <p className="eyebrow">{d.hero.availabilityLabel}</p>
-            <p className="metal mt-1 font-display text-4xl uppercase">{d.hero.availabilityValue}</p>
+            <p className="metal metal-sheen mt-1 font-display text-4xl uppercase">{d.hero.availabilityValue}</p>
             <p className="eyebrow mt-1 flex items-center justify-end gap-1.5">
               <Icon name="pin" className="h-3.5 w-3.5" /> {d.hero.location}
             </p>
@@ -116,7 +129,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
       {/* STATS */}
       <section className="wrap">
-        <div className="glass grid grid-cols-2 rounded-2xl lg:grid-cols-4">
+        <div data-reveal className="glass grid grid-cols-2 rounded-2xl lg:grid-cols-4">
           {stats.map((s, i) => (
             <div
               key={s.label}
@@ -125,7 +138,9 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               } ${i === 2 ? "lg:border-l" : ""}`}
             >
               <Icon name={s.icon} className="h-6 w-6 text-muted" />
-              <p className="mt-4 text-5xl font-light tracking-tight text-fg sm:text-6xl">{s.value}</p>
+              <p className="mt-4 text-5xl font-light tracking-tight text-fg sm:text-6xl">
+                <CountUp value={s.value} />
+              </p>
               <p className="eyebrow mt-3 text-[0.68rem]">{s.label}</p>
             </div>
           ))}
@@ -134,7 +149,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
       {/* PROJETS PHARES */}
       <section className="wrap pt-20 sm:pt-28">
-        <div className="mb-6 flex items-end justify-between gap-4">
+        <div data-reveal className="mb-6 flex items-end justify-between gap-4">
           <h2 className="eyebrow text-fg">{d.featured.title}</h2>
           <Link href={href(lang, "/projets")} className="eyebrow flex items-center gap-2 hover:text-fg">
             <span className="hidden sm:inline">{d.featured.all}</span>
@@ -143,8 +158,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           </Link>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:gap-5 xl:grid-cols-3">
-          {featured.map((p) => (
-            <ProjectCard key={p.slug} project={p} lang={lang} previewLabel={d.project.preview} />
+          {featured.map((p, i) => (
+            <ProjectCard key={p.slug} project={p} lang={lang} previewLabel={d.project.preview} revealDelay={(i % 3) * 90} />
           ))}
         </div>
       </section>
@@ -153,10 +168,10 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       <section id="competences" className="wrap scroll-mt-24 pt-20 sm:pt-28">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-0">
           <div className="lg:border-r lg:border-line lg:pr-12 xl:pr-16">
-            <h2 className="eyebrow mb-8 text-fg">{d.skills.title}</h2>
+            <h2 data-reveal className="eyebrow mb-8 text-fg">{d.skills.title}</h2>
             <div className="grid gap-x-10 gap-y-9 sm:grid-cols-2">
-              {d.skills.items.map((c) => (
-                <div key={c.title} className="flex gap-4">
+              {d.skills.items.map((c, i) => (
+                <div key={c.title} data-reveal style={delay((i % 2) * 90)} className="flex gap-4">
                   <Icon name={c.icon} className="h-8 w-8 shrink-0 text-muted" strokeWidth={1.2} />
                   <div>
                     <h3 className="text-sm font-semibold uppercase tracking-[0.12em]">{c.title}</h3>
@@ -168,8 +183,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           </div>
 
           <div className="lg:pl-12 xl:pl-16">
-            <h2 className="eyebrow mb-8 text-fg">{d.tools.title}</h2>
-            <div className="glass grid grid-cols-2 gap-3 rounded-2xl p-4 sm:grid-cols-3 sm:p-5 2xl:grid-cols-4">
+            <h2 data-reveal className="eyebrow mb-8 text-fg">{d.tools.title}</h2>
+            <div data-reveal className="glass grid grid-cols-2 gap-3 rounded-2xl p-4 sm:grid-cols-3 sm:p-5 2xl:grid-cols-4">
               {topTools(projects, 12).map(([name, n]) => (
                 <div key={name} className="flex items-center gap-3 rounded-lg p-1.5">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md border border-line bg-white/5 text-sm font-semibold text-fg">
@@ -185,7 +200,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               ))}
             </div>
 
-            <div id="parcours" className="glass mt-6 scroll-mt-24 rounded-2xl">
+            <div id="parcours" data-reveal className="glass mt-6 scroll-mt-24 rounded-2xl">
               <h3 className="eyebrow border-b border-line px-5 py-4 text-fg">{d.education.title}</h3>
               {d.education.items.map((e) => (
                 <div key={e.title} className="flex items-center gap-4 border-t border-line px-5 py-4 first-of-type:border-t-0">
@@ -207,8 +222,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
       {/* MÉTHODE */}
       <section className="wrap pt-20 sm:pt-28">
-        <h2 className="eyebrow mb-6 text-fg">{d.process.title}</h2>
-        <ol className="glass grid gap-px overflow-hidden rounded-2xl sm:grid-cols-2 lg:grid-cols-5">
+        <h2 data-reveal className="eyebrow mb-6 text-fg">{d.process.title}</h2>
+        <ol data-reveal className="glass grid gap-px overflow-hidden rounded-2xl sm:grid-cols-2 lg:grid-cols-5">
           {d.process.steps.map((s, i) => (
             <li
               key={s.title}
@@ -230,12 +245,14 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
       {/* CONTACT */}
       <section id="contact" className="wrap scroll-mt-24 py-20 sm:py-28">
-        <div className="sheen grid items-center gap-10 overflow-hidden rounded-2xl border border-line p-7 sm:p-10 lg:grid-cols-12 lg:p-14">
+        <div data-reveal className="sheen grid items-center gap-10 overflow-hidden rounded-2xl border border-line p-7 sm:p-10 lg:grid-cols-12 lg:p-14">
           <div className="relative lg:col-span-5">
-            <h2 className="metal font-display text-[min(12vw,4.8rem)] uppercase leading-[0.95] lg:text-[min(4.1vw,4.8rem)]">
+            <h2 className="metal metal-sheen font-display text-[min(12vw,4.8rem)] uppercase leading-[0.95] lg:text-[min(4.1vw,4.8rem)]">
               {d.contact.title}
             </h2>
-            <Icon name="sparkle" className="absolute -right-2 top-0 hidden h-7 w-7 text-white/80 sm:block" strokeWidth={1.2} />
+            <span className="absolute -right-2 top-0 hidden sm:block">
+              <Icon name="sparkle" className="twinkle h-7 w-7 text-white/80" strokeWidth={1.2} />
+            </span>
           </div>
           <div className="lg:col-span-4">
             <p className="max-w-sm text-muted">

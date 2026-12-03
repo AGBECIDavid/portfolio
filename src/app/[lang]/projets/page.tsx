@@ -27,9 +27,9 @@ export default async function ProjectsPage({ params }: Props) {
 
   return (
     <div className="wrap pb-24 pt-14 sm:pt-20">
-      <p className="eyebrow">Portfolio</p>
-      <h1 className="metal mt-3 font-display text-[min(16vw,9rem)] uppercase leading-[0.9]">{d.projectsPage.title}</h1>
-      <p className="mb-10 mt-5 max-w-2xl text-muted">{d.projectsPage.intro(projects.length)}</p>
+      <p className="eyebrow intro">Portfolio</p>
+      <h1 className="metal metal-sheen intro mt-3 font-display text-[min(16vw,9rem)] uppercase leading-[0.9]" style={{ "--d": "90ms" } as React.CSSProperties}>{d.projectsPage.title}</h1>
+      <p className="intro mb-10 mt-5 max-w-2xl text-muted" style={{ "--d": "180ms" } as React.CSSProperties}>{d.projectsPage.intro(projects.length)}</p>
       <ProjectGrid
         projects={sorted}
         lang={lang}

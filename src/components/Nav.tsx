@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { profile } from "@/data/profile";
 import { href, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -10,6 +10,15 @@ import { LanguageSwitch } from "./LanguageSwitch";
 
 export function Nav({ lang, labels }: { lang: Locale; labels: Dictionary["nav"] }) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Dès qu'on défile, le menu devient plus opaque et prend une ombre (sans changer de hauteur).
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const links = [
     { href: href(lang, "/projets"), label: labels.projects },
     { href: `${href(lang)}#competences`, label: labels.skills },
@@ -18,7 +27,11 @@ export function Nav({ lang, labels }: { lang: Locale; labels: Dictionary["nav"] 
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/75 backdrop-blur-md">
+    <header
+      className={`sticky top-0 z-40 border-b backdrop-blur-md transition-[background-color,box-shadow,border-color] duration-300 ${
+        scrolled ? "border-white/10 bg-bg/90 shadow-[0_10px_30px_-15px_rgba(0,0,0,0.8)]" : "border-line bg-bg/60"
+      }`}
+    >
       <nav className="wrap flex h-16 items-center justify-between lg:h-20">
         <Link href={href(lang)} className="font-display text-2xl tracking-wide text-fg" onClick={() => setOpen(false)}>
           {profile.initials}

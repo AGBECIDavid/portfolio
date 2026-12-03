@@ -8,6 +8,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { RevealObserver } from "@/components/RevealObserver";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--font-anton" });
@@ -41,11 +42,16 @@ export default async function LangLayout({ children, params }: Props) {
   const d = getDictionary(lang);
 
   return (
-    <html lang={lang} className={`${inter.variable} ${anton.variable}`}>
+    <html lang={lang} className={`${inter.variable} ${anton.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Active les apparitions au scroll seulement quand le JavaScript tourne (sinon tout reste visible). */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body className="min-h-screen overflow-x-hidden font-sans antialiased">
         <Nav lang={lang} labels={d.nav} />
         <main>{children}</main>
         <Footer labels={d.footer} whatsapp={whatsappLink(d.contact.whatsappMessage)} />
+        <RevealObserver />
         <WhatsAppButton href={whatsappLink(d.contact.whatsappMessage)} label={d.contact.whatsappAria} />
       </body>
     </html>

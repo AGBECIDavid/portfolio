@@ -44,7 +44,7 @@ export function ProjectGrid({ projects, lang, labels }: { projects: Project[]; l
       </div>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 lg:gap-5">
         {visible.map((p, i) => (
-          <ProjectCard key={p.slug} project={p} lang={lang} previewLabel={labels.preview} priority={i < 3} />
+          <ProjectCard key={p.slug} project={p} lang={lang} previewLabel={labels.preview} priority={i < 3} revealDelay={(i % 3) * 90} />
         ))}
       </div>
     </>
