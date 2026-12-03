@@ -30,31 +30,23 @@ export type Project = {
   featured?: boolean;
 };
 
-export const categoryLabels: Record<Category, string> = {
-  personnel: "Personnel",
-  groupe: "Groupe & communauté",
-  hackathon: "Hackathon",
-  ecole: "École",
-};
-
 export const projects: Project[] = [
   {
     slug: "paraphe",
     images: ["/images/projects/paraphe-1.webp", "/images/projects/paraphe-2.webp"],
     title: "Paraphe",
     tagline:
-      "Signature de documents à distance à deux, avec verrou définitif et PDF scellé vérifiable.",
+      "Reçus signés à distance à deux, verrouillés puis scellés en PDF vérifiable : loyer, salaire, prêt.",
     description: [
-      "Paraphe est une plateforme web mobile-first, en français, qui permet à deux personnes de remplir et signer un document à distance : chacune remplit sa partie, puis un verrou définitif empêche toute modification après validation.",
-      "Le document final est un PDF scellé : empreinte SHA-256, QR code de vérification et certificat de signature. N'importe qui peut ensuite vérifier qu'un PDF n'a pas été altéré. Le premier modèle est le reçu de paiement de loyer (Bénin, montants en FCFA).",
+      "Paraphe est une plateforme web mobile-first, en français, qui permet à deux personnes de remplir et signer un document à distance : chacune remplit sa partie, puis un verrou définitif empêche toute modification après validation. Le document final est un PDF scellé (empreinte SHA-256, QR code de vérification, certificat de signature) dont n'importe qui peut vérifier l'intégrité.",
+      "Trois modèles sont disponibles (Bénin, montants en FCFA) : le reçu de loyer, le reçu de salaire pour un employé de maison (primes, retenues, net à payer en lettres) et le prêt à un employé, remboursé par retenue sur salaire avec échéancier calculé et suivi du reste dû.",
     ],
     features: [
-      "Lien de partage : le bailleur invite le locataire, qui remplit sa partie sur mobile",
-      "Signature manuscrite à l'écran, le bailleur signe en dernier",
-      "Verrou définitif après validation des deux parties",
+      "Lien de partage : chaque partie remplit sa section sur mobile, l'émetteur signe en dernier",
+      "Verrou définitif après validation, duplication en un clic pour le mois suivant",
       "PDF généré côté serveur avec empreinte SHA-256, QR code et certificat de signature",
+      "Reçu de salaire et prêt à un employé avec échéancier et suivi du reste dû",
       "Page de vérification publique d'un document scellé",
-      "Tableau de bord des documents",
     ],
     stack: [
       "Next.js",
@@ -71,6 +63,29 @@ export const projects: Project[] = [
     category: "personnel",
     year: 2026,
     demo: "https://paraphe-two.vercel.app",
+    featured: true,
+  },
+  {
+    slug: "scalpel",
+    images: ["/images/projects/scalpel-1.webp", "/images/projects/scalpel-2.webp"],
+    title: "Scalpel",
+    tagline:
+      "Piloter MetaTrader 5 depuis le web : couper ou ouvrir N positions en un clic, depuis son téléphone.",
+    description: [
+      "Scalpel est un panneau de contrôle pour MetaTrader 5. Depuis une page web, on ferme une partie de ses positions sur un actif (un nombre exact ou un pourcentage, en choisissant lesquelles partent en premier : plus en gain, plus en perte, plus anciennes…) ou on ouvre plusieurs positions identiques d'un coup, avec aperçu avant envoi.",
+      "La page dépose les commandes dans une file Supabase ; un Expert Advisor en MQL5, qui tourne dans MT5 sur le PC, les lit, les exécute et renvoie l'état du compte. Aucun serveur payant : les tables sont protégées par RLS, les commandes trop anciennes sont ignorées et l'âge des ordres est calculé côté serveur, indépendamment de l'horloge du PC.",
+    ],
+    features: [
+      "Fermeture partielle par nombre ou pourcentage, filtre BUY / SELL et ordre de fermeture",
+      "Ouverture multiple (jusqu'à 100 positions) avec vérification de la marge",
+      "Tableau de bord : état MT5, solde, équité, positions ticket par ticket, historique et P/L",
+      "Expert Advisor MQL5 relié à Supabase, avec nouvelle tentative automatique en cas d'échec",
+      "Sécurité : RLS par compte, commandes expirées ignorées, chronomètre monotone côté EA",
+    ],
+    stack: ["MQL5", "MetaTrader 5", "JavaScript", "HTML", "CSS", "Supabase", "PostgreSQL", "Vercel"],
+    domains: ["Trading", "Web"],
+    category: "personnel",
+    year: 2026,
     featured: true,
   },
   {
@@ -176,7 +191,6 @@ export const projects: Project[] = [
     domains: ["Mobilité", "Embarqué", "Web"],
     category: "personnel",
     year: 2026,
-    featured: true,
   },
   {
     slug: "foodguessr",
@@ -497,7 +511,7 @@ export const projects: Project[] = [
       "Journal de trading multi-utilisateurs avec niveaux de discipline, pas de gains.",
     description: [
       "Un journal de trading pour indices synthétiques, avec une landing page animée et un carnet privé synchronisé par compte.",
-      "Le système de niveaux (Observateur → Gardien) récompense les bonnes habitudes (journal tenu, risque maîtrisé, règle des 2 pertes respectée) et jamais le montant gagné : aucun mécanisme addictif.",
+      "Le système de niveaux (Observateur → Gardien) récompense les bonnes habitudes (journal tenu, risque maîtrisé, règle des 2 pertes respectée) et jamais le montant gagné : aucun mécanisme addictif. Le même compte donne accès à Scalpel, le pilote MetaTrader 5.",
     ],
     features: [
       "Landing animée avec mockup téléphone",
@@ -951,7 +965,3 @@ export const projects: Project[] = [
     team: true,
   },
 ];
-
-export function getProject(slug: string): Project | undefined {
-  return projects.find((p) => p.slug === slug);
-}

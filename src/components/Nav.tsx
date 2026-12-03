@@ -3,46 +3,53 @@
 import Link from "next/link";
 import { useState } from "react";
 import { profile } from "@/data/profile";
+import { href, type Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries";
 import { Icon } from "./Icon";
+import { LanguageSwitch } from "./LanguageSwitch";
 
-const links = [
-  { href: "/projets", label: "Projets" },
-  { href: "/#competences", label: "Compétences" },
-  { href: "/#parcours", label: "Parcours" },
-  { href: "/#contact", label: "Contact" },
-];
-
-export function Nav() {
+export function Nav({ lang, labels }: { lang: Locale; labels: Dictionary["nav"] }) {
   const [open, setOpen] = useState(false);
+  const links = [
+    { href: href(lang, "/projets"), label: labels.projects },
+    { href: `${href(lang)}#competences`, label: labels.skills },
+    { href: `${href(lang)}#parcours`, label: labels.journey },
+    { href: `${href(lang)}#contact`, label: labels.contact },
+  ];
+
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg/75 backdrop-blur-md">
       <nav className="wrap flex h-16 items-center justify-between lg:h-20">
-        <Link href="/" className="font-display text-2xl tracking-wide text-fg" onClick={() => setOpen(false)}>
+        <Link href={href(lang)} className="font-display text-2xl tracking-wide text-fg" onClick={() => setOpen(false)}>
           {profile.initials}
         </Link>
 
-        <div className="hidden items-center gap-10 md:flex">
+        <div className="hidden items-center gap-6 md:flex lg:gap-10">
           {links.map((l) => (
             <Link key={l.href} href={l.href} className="text-xs uppercase tracking-[0.18em] text-muted transition hover:text-fg">
               {l.label}
             </Link>
           ))}
+          <LanguageSwitch lang={lang} label={labels.language} />
           <Link
-            href="/#contact"
-            className="btn-silver flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em]"
+            href={`${href(lang)}#contact`}
+            className="btn-silver hidden items-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] lg:flex"
           >
-            Parlons-en <Icon name="arrow" className="h-3.5 w-3.5" strokeWidth={2} />
+            {labels.talk} <Icon name="arrow" className="h-3.5 w-3.5" strokeWidth={2} />
           </Link>
         </div>
 
-        <button
-          className="rounded-lg border border-line p-2 text-fg md:hidden"
-          onClick={() => setOpen((o) => !o)}
-          aria-expanded={open}
-          aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
-        >
-          <Icon name={open ? "close" : "menu"} />
-        </button>
+        <div className="flex items-center gap-3 md:hidden">
+          <LanguageSwitch lang={lang} label={labels.language} />
+          <button
+            className="rounded-lg border border-line p-2 text-fg"
+            onClick={() => setOpen((o) => !o)}
+            aria-expanded={open}
+            aria-label={open ? labels.closeMenu : labels.openMenu}
+          >
+            <Icon name={open ? "close" : "menu"} />
+          </button>
+        </div>
       </nav>
 
       {open && (

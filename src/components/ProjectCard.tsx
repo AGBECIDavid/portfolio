@@ -1,17 +1,28 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/data/projects";
+import { href, type Locale } from "@/i18n/config";
 import { Icon } from "./Icon";
 
-export function ProjectCard({ project, priority = false }: { project: Project; priority?: boolean }) {
+export function ProjectCard({
+  project,
+  lang,
+  previewLabel,
+  priority = false,
+}: {
+  project: Project;
+  lang: Locale;
+  previewLabel: string;
+  priority?: boolean;
+}) {
   return (
     <Link
-      href={`/projets/${project.slug}`}
+      href={href(lang, `/projets/${project.slug}`)}
       className="group relative isolate flex aspect-[4/3] flex-col justify-end overflow-hidden rounded-2xl border border-line bg-bg-2"
     >
       <Image
         src={project.images[0]}
-        alt={`Aperçu de ${project.title}`}
+        alt={`${previewLabel} ${project.title}`}
         fill
         priority={priority}
         sizes="(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw"
